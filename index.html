@@ -1,0 +1,2808 @@
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEC (451) Technical Systems & Installations | Sphinx University</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cairo for bilingual Arabic/English clarity -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- KaTeX for crisp mathematical equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            sphinx: {
+              navy: '#0B192C',
+              slate: '#1E293B',
+              blue: '#1D4ED8',
+              gold: '#D97706',
+              amber: '#F59E0B',
+              light: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    .ar-text {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+    .math-card {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #E2E8F0;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* KaTeX overflow safety on mobile */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.4rem 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast / Custom Notification Banner (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top University & Course Header -->
+  <header class="bg-gradient-to-r from-[#091526] via-[#0F2342] to-[#163059] text-white shadow-xl border-b-4 border-amber-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- University & Course Title -->
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-extrabold text-2xl shadow-lg shrink-0 border-2 border-amber-200">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-amber-300 tracking-wide uppercase">
+              <span>Sphinx University</span>
+              <span class="text-slate-400">•</span>
+              <span>Faculty of Engineering</span>
+              <span class="text-slate-400">•</span>
+              <span>Mechatronics Engineering Program</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white mt-1">
+              Technical Systems and Installations <span class="text-amber-400 font-mono text-lg sm:text-2xl">— MEC (451)</span>
+            </h1>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-xs sm:text-sm text-slate-300">
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-user-tie text-amber-400"></i>
+                Instructor: <strong class="text-white">Dr. Islam M. Mesallam</strong>
+              </span>
+              <span class="hidden sm:inline text-slate-500">|</span>
+              <span class="ar-text text-amber-200/90 font-semibold text-xs sm:text-sm">
+                جامعة سفنكس - كلية الهندسة - برنامج هندسة الميكاترونيات
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Mode Control & Course Stats -->
+        <div class="flex flex-wrap items-center gap-3 self-start lg:self-center">
+          <div class="bg-slate-900/70 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs text-slate-300 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-amber-400"></i>
+            <span>Modules: <strong id="header-module-count" class="text-white">10</strong></span>
+          </div>
+
+          <button id="admin-toggle-btn" onclick="openAdminModal()" class="group relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-amber-500 text-amber-300 hover:text-slate-950 font-semibold text-xs sm:text-sm border border-amber-500/40 transition-all shadow-md">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span id="admin-btn-label">Admin Mode</span>
+            <span class="hidden md:inline-block text-[10px] bg-slate-950/60 group-hover:bg-slate-900/20 px-1.5 py-0.5 rounded text-slate-300 group-hover:text-slate-950">Pass: admin123</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav aria-label="Main Course Sections" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-6 pt-4 border-t border-slate-700/60">
+        <button onclick="switchMainSection('lectures')" id="nav-lectures" class="main-tab-btn flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-amber-500 text-slate-950 shadow-lg">
+          <span class="w-8 h-8 rounded-lg bg-slate-950/15 flex items-center justify-center text-base shrink-0">
+            <i class="fa-solid fa-book-open"></i>
+          </span>
+          <div class="text-left">
+            <div>1. Lectures</div>
+            <div class="ar-text text-[11px] font-semibold opacity-85">قسم المحاضرات</div>
+          </div>
+        </button>
+
+        <button onclick="switchMainSection('explanations')" id="nav-explanations" class="main-tab-btn flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-200 hover:bg-slate-700/90 border border-slate-700">
+          <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-base shrink-0">
+            <i class="fa-solid fa-lightbulb"></i>
+          </span>
+          <div class="text-left">
+            <div>2. Detailed Explanations</div>
+            <div class="ar-text text-[11px] font-semibold opacity-80">قسم الشرح المفصل</div>
+          </div>
+        </button>
+
+        <button onclick="switchMainSection('formulas')" id="nav-formulas" class="main-tab-btn flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-200 hover:bg-slate-700/90 border border-slate-700">
+          <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-base shrink-0">
+            <i class="fa-solid fa-square-root-variable"></i>
+          </span>
+          <div class="text-left">
+            <div>3. Formulas & Symbols</div>
+            <div class="ar-text text-[11px] font-semibold opacity-80">قسم القوانين والرموز</div>
+          </div>
+        </button>
+
+        <button onclick="switchMainSection('quizzes')" id="nav-quizzes" class="main-tab-btn flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-200 hover:bg-slate-700/90 border border-slate-700">
+          <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-base shrink-0">
+            <i class="fa-solid fa-clipboard-question"></i>
+          </span>
+          <div class="text-left">
+            <div>4. Quizzes & Problems</div>
+            <div class="ar-text text-[11px] font-semibold opacity-80">قسم الكوزات والمسائل</div>
+          </div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard Banner (Shown when Admin is logged in) -->
+  <div id="admin-panel-bar" class="hidden bg-amber-50 border-b-2 border-amber-300 shadow-inner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-lg shadow">
+            <i class="fa-solid fa-user-shield"></i>
+          </span>
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              Admin Control Panel Active
+              <span class="ar-text text-xs bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">وضع التحكم الكامل</span>
+            </h2>
+            <p class="text-xs text-slate-600">Add new lectures, edit existing content, append questions/formulas, or delete lectures across all 4 sections.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAddLectureModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow">
+            <i class="fa-solid fa-plus"></i> Add New Lecture
+          </button>
+          <button onclick="openEditCurrentLectureModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow">
+            <i class="fa-solid fa-pen-to-square"></i> Edit Selected Lecture
+          </button>
+          <button onclick="confirmDeleteCurrentLecture()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow">
+            <i class="fa-solid fa-trash-can"></i> Delete Selected
+          </button>
+          <button onclick="confirmResetAllData()" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-semibold text-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+          </button>
+          <button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs">
+            Exit Admin
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Selectable Lecture / Module Selector Strip (Opens ONE lecture at a time cleanly) -->
+    <section aria-label="Lecture Selector" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-6 rounded-full bg-amber-500"></span>
+          <h2 class="font-extrabold text-slate-800 text-sm sm:text-base">
+            Select Lecture / Module <span class="text-slate-400 font-normal mx-1">|</span> <span class="ar-text text-amber-700 text-sm">اختر المحاضرة للعرض</span>
+          </h2>
+        </div>
+        <div class="text-xs text-slate-500 font-medium">
+          Viewing <strong id="active-section-badge" class="text-blue-700">1. Lectures</strong> — Only the selected module is displayed below
+        </div>
+      </div>
+
+      <!-- Horizontal / Grid Lecture Buttons -->
+      <div id="lecture-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Dynamic Active Module Banner -->
+    <div id="selected-module-header" class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span id="module-badge" class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold text-xs uppercase tracking-wider">Module 1</span>
+          <span id="module-ar-title" class="ar-text text-amber-300 text-xs sm:text-sm font-semibold bg-slate-950/50 px-3 py-1 rounded-full border border-amber-500/30"></span>
+        </div>
+        <h2 id="module-title" class="text-xl sm:text-2xl font-extrabold text-white">Loading...</h2>
+        <p id="module-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="navigateLecture(-1)" id="prev-lec-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-700/80 hover:bg-slate-600 disabled:opacity-40 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-chevron-left"></i> Prev
+        </button>
+        <button onclick="navigateLecture(1)" id="next-lec-btn" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition">
+          Next <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 1: LECTURES VIEW (Verbatim Slide-by-Slide Content)
+         ========================================================= -->
+    <div id="section-lectures" class="section-container fade-in">
+      <!-- Intra-lecture Search & Slide Count -->
+      <div class="bg-white rounded-2xl p-4 mb-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input type="text" id="lecture-search-input" oninput="renderCurrentView()" placeholder="Search keywords, definitions, tables, or topics within this lecture..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm" />
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-600 font-semibold shrink-0">
+          <span class="bg-slate-100 px-3 py-2 rounded-xl border border-slate-200">
+            <i class="fa-solid fa-file-powerpoint text-amber-600 mr-1"></i>
+            <span id="slide-count-label">0 Slides / Sections</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Slides Container -->
+      <div id="lecture-slides-container" class="space-y-5"></div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 2: DETAILED EXPLANATIONS VIEW
+         ========================================================= -->
+    <div id="section-explanations" class="section-container hidden fade-in">
+      <div id="explanations-container" class="space-y-5"></div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 3: FORMULAS & SYMBOLS VIEW
+         ========================================================= -->
+    <div id="section-formulas" class="section-container hidden fade-in">
+      <div id="formulas-container" class="space-y-6"></div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 4: QUIZZES & PRACTICE PROBLEMS VIEW
+         ========================================================= -->
+    <div id="section-quizzes" class="section-container hidden fade-in">
+      <!-- Sub-navigation between Solved Problems and Multiple Choice Quiz -->
+      <div class="bg-white rounded-2xl p-3 mb-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="grid grid-cols-2 gap-2 flex-1 max-w-xl">
+          <button onclick="switchQuizSubTab('problems')" id="subtab-problems" class="px-4 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-900 text-white shadow transition">
+            <i class="fa-solid fa-calculator text-amber-400"></i>
+            <span>Solved Problems (<span id="problem-count-badge">0</span>)</span>
+          </button>
+          <button onclick="switchQuizSubTab('mcq')" id="subtab-mcq" class="px-4 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-list-check text-emerald-600"></i>
+            <span>MCQ Quiz (<span id="mcq-count-badge">0</span>)</span>
+          </button>
+        </div>
+
+        <!-- Score tracker for MCQ -->
+        <div id="mcq-score-bar" class="hidden flex items-center justify-between sm:justify-end gap-3 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="text-xs font-bold text-slate-700">
+            Score: <span id="mcq-score-text" class="text-emerald-600 text-sm font-extrabold">0 / 0</span>
+          </div>
+          <button onclick="resetCurrentQuiz()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs flex items-center gap-1">
+            <i class="fa-solid fa-rotate-right"></i> Reset Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-view A: Solved Problems -->
+      <div id="quiz-problems-view" class="space-y-5"></div>
+
+      <!-- Sub-view B: Multiple Choice Questions -->
+      <div id="quiz-mcq-view" class="hidden space-y-5"></div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <strong class="text-white">Sphinx University</strong> — Faculty of Engineering — Mechatronics Engineering Program
+        <div class="mt-0.5 text-slate-400">Course: Technical Systems and Installations - MEC (451) | Dr. Islam M. Mesallam</div>
+      </div>
+      <div class="ar-text text-amber-400/90 font-semibold text-right">
+        منصة المقررات الهندسية التفاعلية — جامعة سفنكس
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: ADMIN LOGIN MODAL
+       ========================================================= -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-lg">Admin Authentication</h3>
+            <p class="text-xs text-slate-500">Enter administrator password to manage lectures</p>
+          </div>
+        </div>
+        <button onclick="closeModal('admin-login-modal')" class="text-slate-400 hover:text-slate-700 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-xs text-amber-900">
+        <i class="fa-solid fa-circle-info mr-1"></i> Default Course Owner Password: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-amber-300">admin123</code>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input type="password" id="admin-password-input" required placeholder="Enter admin password..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('admin-login-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs">Unlock Admin Panel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ADD / EDIT LECTURE MODAL (FULL CRUD)
+       ========================================================= -->
+  <div id="lecture-editor-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 fade-in">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-slate-900 text-white rounded-t-2xl flex items-center justify-between shrink-0">
+        <div>
+          <h3 id="editor-modal-title" class="font-extrabold text-lg text-amber-400">Add New Lecture Module</h3>
+          <p class="text-xs text-slate-300">Automatically synchronizes across Lectures, Explanations, Formulas, and Quizzes.</p>
+        </div>
+        <button onclick="closeModal('lecture-editor-modal')" class="text-slate-400 hover:text-white p-1.5">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-6 overflow-y-auto custom-scrollbar space-y-5 flex-1">
+        <input type="hidden" id="edit-lecture-id" />
+
+        <!-- Basic Info -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Module Badge (e.g., Module 11)</label>
+            <input type="text" id="edit-badge" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" placeholder="Module 11" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Lecture English Title *</label>
+            <input type="text" id="edit-title" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" placeholder="e.g., Fire Protection & Suppression Systems" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Arabic Title (العنوان بالعربية)</label>
+            <input type="text" id="edit-ar-title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm ar-text" placeholder="أنظمة مكافحة الحريق" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Subtitle / Topics Summary</label>
+          <input type="text" id="edit-subtitle" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" placeholder="Brief overview of topics covered in this lecture..." />
+        </div>
+
+        <!-- Section 1: Slides / Lecture Content -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-extrabold text-slate-800 text-sm"><i class="fa-solid fa-file-lines text-amber-600 mr-1.5"></i>1. Lecture Slides / Verbatim Content</h4>
+            <button type="button" onclick="addEditorSlideRow()" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs">+ Add Slide</button>
+          </div>
+          <div id="editor-slides-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Section 2: Detailed Explanations -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-extrabold text-slate-800 text-sm"><i class="fa-solid fa-lightbulb text-amber-600 mr-1.5"></i>2. Detailed Engineering Explanations</h4>
+            <button type="button" onclick="addEditorExplanationRow()" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs">+ Add Concept</button>
+          </div>
+          <div id="editor-explanations-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Section 3: Formulas & Symbols -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-extrabold text-slate-800 text-sm"><i class="fa-solid fa-square-root-variable text-sky-600 mr-1.5"></i>3. Formulas & Symbols (LaTeX supported)</h4>
+            <button type="button" onclick="addEditorFormulaRow()" class="px-3 py-1 rounded-lg bg-sky-600 text-white font-bold text-xs">+ Add Formula</button>
+          </div>
+          <div id="editor-formulas-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Section 4A: Solved Problems -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-extrabold text-slate-800 text-sm"><i class="fa-solid fa-calculator text-emerald-600 mr-1.5"></i>4A. Solved Practice Problems</h4>
+            <button type="button" onclick="addEditorProblemRow()" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">+ Add Problem</button>
+          </div>
+          <div id="editor-problems-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Section 4B: MCQs -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-extrabold text-slate-800 text-sm"><i class="fa-solid fa-list-check text-purple-600 mr-1.5"></i>4B. Multiple Choice Questions (MCQs)</h4>
+            <button type="button" onclick="addEditorMcqRow()" class="px-3 py-1 rounded-lg bg-purple-600 text-white font-bold text-xs">+ Add MCQ</button>
+          </div>
+          <div id="editor-mcqs-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-100 border-t border-slate-200 rounded-b-2xl flex justify-end gap-3 shrink-0">
+        <button type="button" onclick="closeModal('lecture-editor-modal')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-xs">Cancel</button>
+        <button type="button" onclick="saveLectureFromEditor()" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs shadow">Save Changes to All 4 Sections</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CUSTOM CONFIRMATION MODAL (No confirm() used)
+       ========================================================= -->
+  <div id="confirm-dialog-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="confirm-dialog-title" class="font-extrabold text-slate-900 text-base">Confirm Action</h3>
+      </div>
+      <p id="confirm-dialog-message" class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('confirm-dialog-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Cancel</button>
+        <button id="confirm-dialog-action-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       COMPLETE COURSE DATABASE & APPLICATION LOGIC
+       ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'mec451_sphinx_course_data_v1';
+
+    // Complete, unabridged 10-Module Engineering Course Dataset
+    const DEFAULT_COURSE_DATA = [
+      // =========================================================================
+      // MODULE 1: HEAT TRANSFER FUNDAMENTALS (File 1)
+      // =========================================================================
+      {
+        id: 'lec-1',
+        badge: 'Module 1',
+        title: 'Heat Transfer Fundamentals',
+        arTitle: 'أساسيات انتقال الحرارة والديناميكا الحرارية',
+        subtitle: 'Temperature Scales, Sensible & Latent Heat, 1st & 2nd Laws of Thermodynamics, Conduction, Convection, Radiation, and Worked Examples',
+        slides: [
+          {
+            slideNum: 'Slide 1–3',
+            heading: 'Course Overview & Temperature Scales',
+            content: `• Course: Technical Systems and Installations - MEC (451) | Dr. Islam M. Mesallam | Sphinx University.
+• Temperature is a measure of the average kinetic energy of the molecules in a substance (a measure of hotness or coldness).
+• Four Primary Temperature Scales:
+  1. Celsius (°C): Water freezes at 0°C and boils at 100°C at standard atmospheric pressure (1 atm = 101.325 kPa).
+  2. Fahrenheit (°F): Water freezes at 32°F and boils at 212°F (180 divisions between freezing and boiling).
+  3. Kelvin (K): Absolute thermodynamic temperature scale in SI units. Absolute zero = 0 K (-273.15°C).
+  4. Rankine (°R): Absolute thermodynamic temperature scale in Imperial/US Customary units. Absolute zero = 0°R (-459.67°F).
+• Conversion Relations:
+  - T(°F) = 1.8 × T(°C) + 32
+  - T(°C) = [T(°F) - 32] / 1.8
+  - T(K) = T(°C) + 273.15
+  - T(°R) = T(°F) + 459.67
+  - Temperature Difference Equivalence: ΔT(1°C) = ΔT(1 K) = 1.8 × ΔT(1°F) = 1.8 × ΔT(1°R).`
+          },
+          {
+            slideNum: 'Slide 4–6',
+            heading: 'Heat, Specific Heat, Sensible Heat & Latent Heat',
+            content: `• Heat (Q): Form of energy transferred between two systems (or a system and its surroundings) due to a temperature difference.
+• Units of Heat: Joule (J) or kilojoule (kJ) in SI; British Thermal Unit (BTU) in Imperial (1 BTU = 1.055 kJ; 1 kWh = 3,412 BTU = 3,600 kJ; 1 Ton of Refrigeration = 12,000 BTU/hr = 3.517 kW).
+• Specific Heat (C): Amount of heat required to raise the temperature of unit mass of a substance by 1 degree (1 K or 1°C).
+  - For liquid water: C_water = 4.186 kJ/(kg·K) = 1.0 BTU/(lb·°F).
+  - For dry air (constant pressure): C_p,air = 1.005 kJ/(kg·K) = 0.24 BTU/(lb·°F).
+• Sensible Heat (Q_sensible): Heat added to or removed from a substance that causes a change in temperature WITHOUT a change in phase (measurable by a thermometer):
+  Q_s = m · C · ΔT
+• Latent Heat (Q_latent): Heat absorbed or released during a phase change at CONSTANT temperature and pressure:
+  - Latent Heat of Fusion (h_fg or L_f): Solid ↔ Liquid (for ice/water at 0°C: L_f = 334 kJ/kg = 144 BTU/lb).
+  - Latent Heat of Vaporization (h_fg or L_v): Liquid ↔ Vapor (for water at 100°C: L_v = 2,257 kJ/kg = 970 BTU/lb; at 25°C HVAC conditions: h_fg ≈ 2,442 kJ/kg = 1,050 BTU/lb).
+  Q_L = m · L`
+          },
+          {
+            slideNum: 'Slide 7–8',
+            heading: 'First and Second Laws of Thermodynamics',
+            content: `• First Law of Thermodynamics (Conservation of Energy):
+  - Energy can neither be created nor destroyed; it only transforms from one form to another.
+  - For a closed system: ΔU = Q - W (Change in internal energy equals net heat added minus net work done by the system).
+  - Steady-flow energy balance in HVAC/plumbing: Q̇_in - Q̇_out = ṁ · Δh.
+• Second Law of Thermodynamics (Direction of Heat Flow & Entropy):
+  - Clausius Statement: Heat naturally flows spontaneously from a body at higher temperature to a body at lower temperature, never in reverse without external work input (such as a refrigeration compressor or heat pump).
+  - Defines the maximum theoretical efficiency (Carnot efficiency) of heat engines and Coefficient of Performance (COP) of refrigerators and heat pumps.`
+          },
+          {
+            slideNum: 'Slide 9–12',
+            heading: 'Three Modes of Heat Transfer: Conduction, Convection & Radiation',
+            content: `1. Conduction (Fourier's Law):
+   - Transfer of thermal energy through a solid or stationary fluid via molecular collisions and free electron movement without bulk fluid motion.
+   - Fourier's Law of Heat Conduction: Q̇_cond = -k · A · (dT/dx) = k · A · (T_1 - T_2) / L
+   - Thermal Conductivity (k): Material property [W/(m·K) or BTU·in/(hr·ft²·°F)]. Metals have high k (Copper ≈ 385 W/m·K), insulators have very low k (Fiberglass ≈ 0.04 W/m·K).
+2. Convection (Newton's Law of Cooling):
+   - Heat transfer between a solid surface and an adjacent moving fluid (liquid or gas).
+   - Two types: Natural (Free) Convection (driven by buoyancy forces due to density differences) and Forced Convection (driven by fans, blowers, pumps, or wind).
+   - Newton's Law of Cooling: Q̇_conv = h · A · (T_s - T_∞)
+   - Convection heat transfer coefficient (h) [W/(m²·K)]: depends on fluid properties, velocity, and surface geometry (still air h ≈ 5–10 W/m²·K; moving air h ≈ 15–50 W/m²·K; water h ≈ 500–10,000 W/m²·K).
+3. Thermal Radiation (Stefan-Boltzmann Law):
+   - Energy emitted by matter in the form of electromagnetic waves (photons) due to changes in electronic configurations. Requires NO medium (occurs across vacuum, e.g., solar radiation reaching Earth).
+   - Stefan-Boltzmann Law: Q̇_rad = ε · σ · A · (T_s⁴ - T_surr⁴)
+   - Where σ = 5.67 × 10⁻⁸ W/(m²·K⁴) is the Stefan-Boltzmann constant, ε is surface emissivity (0 ≤ ε ≤ 1; ideal blackbody ε = 1), and temperatures MUST be in absolute Kelvin (K) or Rankine (°R).`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'Sensible vs. Latent Heat in Building Engineering (الحرارة المحسوسة والحرارة الكامنة)',
+            body: 'In HVAC and plumbing systems, distinguishing sensible and latent heat is fundamental. When you heat water in a boiler from 20°C to 60°C, every degree rise is Sensible Heat because you can sense it with a thermometer. However, when sweat evaporates from human skin or moisture condenses on a cold air-conditioner coil at constant temperature, massive amounts of energy (Latent Heat) are absorbed or released without changing the dry-bulb temperature. Notice that vaporizing 1 kg of water takes 2,257 kJ—more than 5 times the energy needed to heat that same 1 kg of water from 0°C to 100°C (418.6 kJ)!'
+          },
+          {
+            topic: 'Physical Mechanism of Conduction, Convection & Radiation (آليات انتقال الحرارة الثلاث)',
+            body: '• Conduction is like a bucket brigade: hot, fast-vibrating molecules pass kinetic energy directly to neighboring slower molecules through a wall or pipe thickness (L). Thicker walls or lower thermal conductivity (k) slow it down.\n• Convection combines conduction into a thin fluid boundary layer with bulk fluid motion carrying the heat away. Increasing air or water velocity with a fan or pump dramatically increases the convection coefficient (h).\n• Radiation depends on the fourth power of absolute temperature (T⁴). Even at room temperature, walls, windows, and human bodies constantly exchange infrared radiation. Using low-emissivity (Low-E) coatings on window glass reduces ε from ~0.84 down to ~0.04, slashing radiant heat transfer.'
+          }
+        ],
+        formulas: [
+          {
+            name: 'Temperature Conversions',
+            latex: 'T(^{\\circ}\\text{F}) = 1.8\\,T(^{\\circ}\\text{C}) + 32, \\quad T(\\text{K}) = T(^{\\circ}\\text{C}) + 273.15',
+            symbols: [
+              { sym: 'T(°C)', desc: 'Celsius temperature', unit: '°C' },
+              { sym: 'T(°F)', desc: 'Fahrenheit temperature', unit: '°F' },
+              { sym: 'T(K)', desc: 'Absolute Kelvin temperature', unit: 'K' }
+            ]
+          },
+          {
+            name: 'Sensible & Latent Heat Equations',
+            latex: 'Q_s = m \\cdot C \\cdot \\Delta T, \\qquad Q_L = m \\cdot L',
+            symbols: [
+              { sym: 'Q_s', desc: 'Sensible heat transferred', unit: 'kJ or BTU' },
+              { sym: 'Q_L', desc: 'Latent heat during phase change', unit: 'kJ or BTU' },
+              { sym: 'm', desc: 'Mass of substance', unit: 'kg or lb' },
+              { sym: 'C', desc: 'Specific heat capacity', unit: 'kJ/(kg·K) or BTU/(lb·°F)' },
+              { sym: 'L', desc: 'Latent heat of fusion or vaporization', unit: 'kJ/kg or BTU/lb' }
+            ]
+          },
+          {
+            name: "Fourier's Law of Conduction",
+            latex: '\\dot{Q}_{\\text{cond}} = k \\cdot A \\cdot \\frac{T_1 - T_2}{L}',
+            symbols: [
+              { sym: 'Q̇_cond', desc: 'Rate of conductive heat transfer', unit: 'W or BTU/hr' },
+              { sym: 'k', desc: 'Thermal conductivity of material', unit: 'W/(m·K)' },
+              { sym: 'A', desc: 'Cross-sectional area perpendicular to heat flow', unit: 'm² or ft²' },
+              { sym: 'L', desc: 'Thickness of material layer', unit: 'm or ft' }
+            ]
+          },
+          {
+            name: "Newton's Law of Cooling (Convection)",
+            latex: '\\dot{Q}_{\\text{conv}} = h \\cdot A \\cdot (T_s - T_\\infty)',
+            symbols: [
+              { sym: 'Q̇_conv', desc: 'Rate of convective heat transfer', unit: 'W or BTU/hr' },
+              { sym: 'h', desc: 'Convective heat transfer coefficient', unit: 'W/(m²·K)' },
+              { sym: 'T_s', desc: 'Solid surface temperature', unit: '°C or K' },
+              { sym: 'T_∞', desc: 'Bulk fluid temperature', unit: '°C or K' }
+            ]
+          },
+          {
+            name: 'Stefan-Boltzmann Radiation Law',
+            latex: '\\dot{Q}_{\\text{rad}} = \\varepsilon \\cdot \\sigma \\cdot A \\cdot (T_s^4 - T_{\\text{surr}}^4)',
+            symbols: [
+              { sym: 'ε', desc: 'Surface emissivity (0 to 1)', unit: 'Dimensionless' },
+              { sym: 'σ', desc: 'Stefan-Boltzmann constant (5.67 × 10⁻⁸)', unit: 'W/(m²·K⁴)' },
+              { sym: 'T_s, T_surr', desc: 'Absolute surface & surroundings temperatures', unit: 'K (or °R)' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Problem 1.1: Sensible + Latent Heat to Convert Ice to Steam',
+            statement: 'Calculate the total heat required (in kJ) to convert 2.5 kg of ice at -10°C into saturated steam at 100°C at standard atmospheric pressure. Given: C_ice = 2.1 kJ/(kg·K), L_fusion = 334 kJ/kg, C_water = 4.186 kJ/(kg·K), L_vap = 2,257 kJ/kg.',
+            solution: `1. Step 1 — Sensible heat to warm ice from -10°C to 0°C:
+   Q₁ = m · C_ice · ΔT₁ = 2.5 × 2.1 × [0 - (-10)] = 52.5 kJ
+2. Step 2 — Latent heat to melt ice at 0°C into liquid water at 0°C:
+   Q₂ = m · L_fusion = 2.5 × 334 = 835.0 kJ
+3. Step 3 — Sensible heat to warm liquid water from 0°C to 100°C:
+   Q₃ = m · C_water · ΔT₃ = 2.5 × 4.186 × (100 - 0) = 1,046.5 kJ
+4. Step 4 — Latent heat to vaporize water at 100°C into steam at 100°C:
+   Q₄ = m · L_vap = 2.5 × 2,257 = 5,642.5 kJ
+5. Total Heat Required:
+   Q_total = Q₁ + Q₂ + Q₃ + Q₄ = 52.5 + 835.0 + 1,046.5 + 5,642.5 = 7,576.5 kJ`
+          },
+          {
+            title: 'Problem 1.2: Conductive Heat Loss Through a Brick Wall',
+            statement: 'A brick wall of area 18 m² and thickness 0.25 m has an inner surface temperature of 24°C and an outer surface temperature of 4°C. If the thermal conductivity of brick is k = 0.72 W/(m·K), find the rate of heat loss through the wall in Watts.',
+            solution: `1. Equation (Fourier's Law):
+   Q̇_cond = k · A · (T_1 - T_2) / L
+2. Substitution:
+   Q̇_cond = 0.72 × 18 × (24 - 4) / 0.25
+   Q̇_cond = 12.96 × 20 / 0.25 = 1,036.8 W (or 1.037 kW)`
+          },
+          {
+            title: 'Problem 1.3: Radiant Heat Loss from a Hot Pipe',
+            statement: 'An uninsulated horizontal steam pipe with surface area 1.5 m² and emissivity ε = 0.85 has a surface temperature of 127°C in a mechanical room whose walls are at 27°C. Calculate the net radiant heat loss rate.',
+            solution: `1. Convert temperatures to absolute Kelvin (K):
+   T_s = 127 + 273 = 400 K
+   T_surr = 27 + 273 = 300 K
+2. Equation (Stefan-Boltzmann Law):
+   Q̇_rad = ε · σ · A · (T_s⁴ - T_surr⁴)
+3. Substitution:
+   Q̇_rad = 0.85 × (5.67 × 10⁻⁸) × 1.5 × (400⁴ - 300⁴)
+   Q̇_rad = 7.229 × 10⁻⁸ × (2.56 × 10¹⁰ - 0.81 × 10¹⁰)
+   Q̇_rad = 7.229 × 10⁻⁸ × 1.75 × 10¹⁰ = 1,265.1 W`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'Which mode of heat transfer requires NO physical medium and can occur across a pure vacuum?',
+            options: ['Conduction', 'Natural Convection', 'Forced Convection', 'Thermal Radiation'],
+            correctIndex: 3,
+            explanation: 'Thermal radiation transfers energy via electromagnetic waves (photons), requiring no intervening matter, unlike conduction and convection which require molecules.'
+          },
+          {
+            question: 'During the boiling of water at 100°C and 1 atm pressure, the heat added is classified as:',
+            options: ['Sensible heat because temperature rises rapidly', 'Latent heat of vaporization at constant temperature', 'Specific heat of fusion', 'Radiant heat loss'],
+            correctIndex: 1,
+            explanation: 'Phase changes (such as boiling/vaporization) occur at constant temperature and pressure; the energy absorbed breaks intermolecular bonds and is called Latent Heat.'
+          },
+          {
+            question: 'In the Stefan-Boltzmann radiation equation Q̇ = ε·σ·A·(T_s⁴ - T_surr⁴), what temperature unit MUST be used?',
+            options: ['Degrees Celsius (°C)', 'Degrees Fahrenheit (°F)', 'Absolute Kelvin (K) or Rankine (°R)', 'Any temperature unit gives the same result'],
+            correctIndex: 2,
+            explanation: 'Because temperature is raised to the fourth power (T⁴), absolute temperature scales (Kelvin or Rankine) starting at absolute zero are mandatory.'
+          },
+          {
+            question: 'A temperature difference of 20°C is equivalent to what temperature difference in Kelvin (K) and Fahrenheit (°F)?',
+            options: ['293.15 K and 68°F', '20 K and 36°F', '20 K and 68°F', '11.1 K and 36°F'],
+            correctIndex: 1,
+            explanation: 'Since 1°C interval equals 1 K interval and 1.8°F intervals, ΔT = 20°C = 20 K = 20 × 1.8 = 36°F.'
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MODULE 2: THERMAL RESISTANCE & BUILDING SCIENCE (File 2)
+      // =========================================================================
+      {
+        id: 'lec-2',
+        badge: 'Module 2',
+        title: 'Thermal Resistance & Building Science',
+        arTitle: 'المقاومة الحرارية وعلوم المباني والعزل',
+        subtitle: 'Thermal Resistance Network, U-Factor, Building Envelope, Embodied Energy, Insulation, Thermal Mass, Glazings, IAQ & Moisture Control',
+        slides: [
+          {
+            slideNum: 'Slide 1–4',
+            heading: 'Thermal Resistance (R-Value) & Overall Heat Transfer Coefficient (U-Factor)',
+            content: `• Thermal Resistance Concept (Electrical Analogy):
+  - Heat flow rate Q̇ is analogous to electric current (I).
+  - Temperature difference ΔT is analogous to voltage difference (ΔV).
+  - Thermal Resistance (R) is analogous to electrical resistance: Q̇ = ΔT / R_total.
+• Conductive Thermal Resistance of a plane layer:
+  R_cond = L / (k · A) [K/W] or unit thermal resistance R'' = L / k [m²·K/W or hr·ft²·°F/BTU].
+• Convective Surface Film Resistance:
+  R_conv = 1 / (h · A) [K/W] or unit resistance R''_conv = 1 / h [m²·K/W].
+• Composite Walls in Series:
+  R_total = R_in + R_1 + R_2 + ... + R_n + R_out = 1/(h_i·A) + Σ(L_j / (k_j·A)) + 1/(h_o·A).
+• Overall Heat Transfer Coefficient (U-Factor):
+  U = 1 / R''_total [W/(m²·K) or BTU/(hr·ft²·°F)].
+  Thus: Q̇ = U · A · ΔT = (A · ΔT) / R''_total.
+  - Lower U-factor (higher R-value) = better thermal insulation!`
+          },
+          {
+            slideNum: 'Slide 5–8',
+            heading: 'Building Envelope, Embodied Energy & Thermal Insulation',
+            content: `• Building Envelope (Thermal Shell): Separates the conditioned indoor environment from the unconditioned outdoor climate (walls, roof, foundation, windows, doors).
+• Embodied Energy: Total energy consumed across the entire lifecycle of a building material—extraction of raw materials, manufacturing, transportation, installation, maintenance, and demolition/recycling.
+  - High embodied energy: Aluminum, steel, concrete, plastics.
+  - Low embodied energy: Timber/wood, stone, straw bale, recycled cellulose.
+• Thermal Insulation Materials & Mechanisms:
+  - Trap tiny pockets of still air or low-conductivity gas to suppress conduction and convection.
+  - Types: Fiberglass batts/blankets, Mineral wool (rock/slag wool), Expanded Polystyrene (EPS), Extruded Polystyrene (XPS), Polyurethane/Polyisocyanurate foam (PUR/PIR — highest R-value per inch), Cellulose, Aerogel.
+  - Radiant Barriers: Reflective aluminum foil facing an air space to block radiant heat transfer across roofs/attics.`
+          },
+          {
+            slideNum: 'Slide 9–11',
+            heading: 'Thermal Storage (Thermal Mass) & Fenestration (Windows & Glazings)',
+            content: `• Thermal Mass (Thermal Storage):
+  - Ability of high-density, high-specific-heat materials (concrete, brick, stone, tile, water) to absorb, store, and slowly release thermal energy.
+  - Dampens indoor temperature swings and introduces a beneficial time lag (thermal flywheel effect) between peak outdoor afternoon heat and indoor heat arrival.
+• Windows & Glazings Performance Metrics:
+  1. U-Factor: Rate of non-solar heat loss/gain through the entire window assembly (glass + frame + spacer).
+  2. Solar Heat Gain Coefficient (SHGC): Fraction of incident solar radiation admitted through a window (0 to 1). Low SHGC is preferred in hot climates (Egypt) to reduce cooling loads; higher SHGC in cold climates for passive solar heating.
+  3. Visible Transmittance (VT): Fraction of visible light spectrum transmitted for daylighting.
+  4. Glazing Technologies: Double/triple glazing with Argon or Krypton gas fill, Low-Emissivity (Low-E) metallic oxide coatings, thermally broken aluminum frames.`
+          },
+          {
+            slideNum: 'Slide 12–15',
+            heading: 'Indoor Air Quality (IAQ), Ventilation & Moisture Control',
+            content: `• Indoor Air Quality (IAQ):
+  - Common indoor pollutants: CO₂ (indicator of occupancy/ventilation adequacy), VOCs (Volatile Organic Compounds from paints/carpets), Radon, Particulate Matter (PM2.5/PM10), CO, biological mold/mildew.
+  - Three IAQ Control Strategies: (1) Source control/elimination, (2) Dilution via outdoor air ventilation (ASHRAE 62.1), (3) Air filtration & purification (MERV/HEPA filters).
+• Moisture Control & Vapor Barriers:
+  - Moisture moves via liquid water leakage, capillary action, air leakage, and vapor diffusion.
+  - Dew Point & Condensation: Occurs when warm humid air contacts a surface below its dew-point temperature, causing mold, wood rot, and insulation degradation.
+  - Vapor Retarders (Vapor Barriers): Placed on the WARM side of insulation (interior side in cold climates; exterior side in hot-humid climates) to prevent water vapor from penetrating the wall and condensing inside.`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'Why Series Thermal Resistances Add Up Like Resistors (تشبيه المقاومة الحرارية بالمقاومة الكهربية)',
+            body: 'Just as electrical resistors in series impede electric current, consecutive wall layers (inside air film → gypsum board → fiberglass insulation → brick → outside air film) impede heat flow. Because the exact same heat rate Q̇ passes through every layer in steady state, we simply sum the individual resistances: R_total = R_in + R_1 + R_2 + R_out. Adding even 5 cm of foam insulation (k = 0.03 W/m·K) adds a huge R-value compared to 20 cm of concrete (k = 1.4 W/m·K).'
+          },
+          {
+            topic: 'SHGC vs. U-Factor in Hot Climates Like Egypt (معامل الكسب الشمسي ومعامل الانتقال الحراري)',
+            body: 'In hot sunny regions such as Upper Egypt (Aswan/Minya/Faiyum), solar radiation through windows is often the #1 contributor to air-conditioning cooling load. A window with a low U-factor stops conductive heat from hot outdoor air, while a low SHGC (e.g., 0.25 with tinted/Low-E double glazing) blocks 75% of direct solar radiant heat while still letting visible daylight enter.'
+          }
+        ],
+        formulas: [
+          {
+            name: 'Unit Thermal Resistance (R-Value) & U-Factor',
+            latex: 'R_{\\text{cond}}^{\\prime\\prime} = \\frac{L}{k}, \\quad R_{\\text{conv}}^{\\prime\\prime} = \\frac{1}{h}, \\quad U = \\frac{1}{R_{\\text{total}}^{\\prime\\prime}} = \\frac{1}{\\frac{1}{h_i} + \\sum \\frac{L_j}{k_j} + \\frac{1}{h_o}}',
+            symbols: [
+              { sym: 'R\'\'', desc: 'Unit thermal resistance', unit: 'm²·K/W' },
+              { sym: 'U', desc: 'Overall heat transfer coefficient (U-factor)', unit: 'W/(m²·K)' },
+              { sym: 'h_i, h_o', desc: 'Inside & outside convective film coefficients', unit: 'W/(m²·K)' }
+            ]
+          },
+          {
+            name: 'Overall Heat Transfer Rate Through Envelope',
+            latex: '\\dot{Q} = U \\cdot A \\cdot (T_i - T_o) = \\frac{A \\cdot (T_i - T_o)}{R_{\\text{total}}^{\\prime\\prime}}',
+            symbols: [
+              { sym: 'Q̇', desc: 'Heat transfer rate through wall/window/roof', unit: 'W' },
+              { sym: 'A', desc: 'Surface area of building component', unit: 'm²' },
+              { sym: 'T_i - T_o', desc: 'Indoor-to-outdoor temperature difference', unit: 'K or °C' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Problem 2.1: Composite Wall R-Value, U-Factor & Heat Loss',
+            statement: 'An exterior wall of area 24 m² consists of 15 mm gypsum board (k = 0.17 W/m·K), 90 mm fiberglass insulation (k = 0.04 W/m·K), and 100 mm face brick (k = 0.80 W/m·K). Inside and outside convection coefficients are h_i = 8.3 W/(m²·K) and h_o = 34 W/(m²·K). Indoor temperature is 22°C and outdoor temperature is 42°C. Calculate total unit resistance R\'\', U-factor, and total heat gain Q̇.',
+            solution: `1. Individual Unit Resistances (m²·K/W):
+   - Inside air film: R''_i = 1 / 8.3 = 0.1205
+   - Gypsum board: R''_1 = 0.015 / 0.17 = 0.0882
+   - Fiberglass insulation: R''_2 = 0.090 / 0.04 = 2.2500
+   - Face brick: R''_3 = 0.100 / 0.80 = 0.1250
+   - Outside air film: R''_o = 1 / 34 = 0.0294
+2. Total Unit Thermal Resistance:
+   R''_total = 0.1205 + 0.0882 + 2.2500 + 0.1250 + 0.0294 = 2.6131 m²·K/W
+3. Overall U-Factor:
+   U = 1 / R''_total = 1 / 2.6131 = 0.3827 W/(m²·K)
+4. Total Heat Gain into the Building:
+   Q̇ = U · A · (T_o - T_i) = 0.3827 × 24 × (42 - 22) = 183.7 W`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'If the total unit thermal resistance (R\'\') of a composite roof assembly is 4.0 m²·K/W, what is its U-factor?',
+            options: ['4.0 W/(m²·K)', '0.25 W/(m²·K)', '0.40 W/(m²·K)', '2.50 W/(m²·K)'],
+            correctIndex: 1,
+            explanation: 'U = 1 / R\'\'_total = 1 / 4.0 = 0.25 W/(m²·K). Higher thermal resistance means a lower U-factor and lower heat transfer.'
+          },
+          {
+            question: 'Which window property measures the fraction of incident solar radiation admitted into a building as heat?',
+            options: ['U-Factor', 'Visible Transmittance (VT)', 'Solar Heat Gain Coefficient (SHGC)', 'Emissivity (ε)'],
+            correctIndex: 2,
+            explanation: 'SHGC (ranging from 0 to 1) specifically measures how much solar radiation passes through a window directly or is absorbed and re-radiated inward.'
+          },
+          {
+            question: 'What is "Embodied Energy" of a building material?',
+            options: ['Heat stored inside a concrete wall during the afternoon', 'Total energy consumed in extracting, manufacturing, transporting, and installing the material', 'Electrical energy used by HVAC fans', 'Latent heat of moisture in wood'],
+            correctIndex: 1,
+            explanation: 'Embodied energy accounts for all lifecycle energy inputs required to produce and deliver a building material to the site.'
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MODULE 3: ACOUSTICS & SOLAR ENERGY COLLECTORS (File 3)
+      // =========================================================================
+      {
+        id: 'lec-3',
+        badge: 'Module 3',
+        title: 'Building Acoustics & Solar Collectors',
+        arTitle: 'الصوتيات في المباني ومجمعات الطاقة الشمسية',
+        subtitle: 'Sound Waves, Decibel (dB) Scale, Behavior of Sound, Noise & PEL, Sound Isolation, Active Noise Control, and Solar Collectors (FPC, CPC, ETC, PTC, PDR, HFC)',
+        slides: [
+          {
+            slideNum: 'Slide 1–5',
+            heading: 'Sound Physics, Intensity, Decibel (dB) Scale & Behavior of Sound',
+            content: `• Sound: Mechanical longitudinal pressure wave propagating through an elastic medium (air, water, solids).
+  - Speed of sound in air at 20°C: c ≈ 343 m/s (c = √(γRT)).
+  - Audible frequency range for humans: 20 Hz to 20,000 Hz (20 kHz).
+  - Wavelength: λ = c / f.
+• Sound Intensity (I) & Sound Intensity Level (SIL / SPL in Decibels, dB):
+  - Threshold of human hearing: I₀ = 10⁻¹² W/m² (corresponds to P₀ = 20 μPa).
+  - Sound Intensity Level: L_I = 10 · log₁₀(I / I₀) [dB].
+  - Sound Pressure Level: L_p = 20 · log₁₀(P / P₀) [dB].
+  - Logarithmic Addition Rule: Doubling sound intensity (+100% power) increases level by +3 dB; 10× intensity increases level by +10 dB.
+• Behavior of Sound in Rooms:
+  - Reflection (echoes and reverberation), Absorption (porous acoustic panels convert sound energy into tiny amounts of heat; Absorption Coefficient α from 0 to 1), Transmission (passing through walls/ducts), and Diffraction (bending around barriers).
+  - Reverberation Time (RT₆₀): Time required for sound level to decay by 60 dB after the source stops (Sabine's Formula: RT₆₀ = 0.161 · V / A_sabine).`
+          },
+          {
+            slideNum: 'Slide 6–9',
+            heading: 'Noise Control, PEL, Sound Isolation & Active Noise Control (ANC)',
+            content: `• Noise & Permissible Exposure Limits (PEL):
+  - Noise = unwanted sound. OSHA PEL for an 8-hour workday is 90 dBA (NIOSH recommended limit is 85 dBA).
+  - Every +5 dBA increase halves the permissible exposure time under OSHA (e.g., 95 dBA → 4 hrs; 100 dBA → 2 hrs).
+• Sound Transmission & Isolation:
+  - Sound Transmission Class (STC): Single-number rating of how well a partition attenuates airborne sound (higher STC = better isolation; STC 50+ blocks loud speech).
+  - Mass Law: Doubling surface mass of a single-leaf wall increases transmission loss by ~6 dB.
+  - Decoupling & Double-Stud Walls: Air gap + absorptive fiberglass batts break mechanical vibration paths.
+  - Flanking Paths: Sound bypassing a wall via ceiling plenums, HVAC ducts, electrical outlets, or structural floors.
+  - Vibration Isolation: Neoprene pads, spring isolators, and flexible duct connectors on chillers, pumps, and AHUs.
+• Active Noise Control (ANC):
+  - Uses a reference microphone to detect incoming noise, a DSP controller to invert the phase by 180°, and a canceling speaker to create destructive interference (especially effective for low-frequency duct/engine noise).`
+          },
+          {
+            slideNum: 'Slide 10–15',
+            heading: 'Solar Energy Collectors Classification (Non-Concentrating & Concentrating)',
+            content: `• Solar Collectors convert incident solar irradiance into useful thermal energy carried by a working fluid (water, glycol, air, thermal oil, or molten salt).
+• Two Main Categories:
+  A. Non-Concentrating (Stationary) Collectors (Aperture Area A_a = Absorber Area A_r, Concentration Ratio C = 1):
+     1. Flat-Plate Collector (FPC): Glazed insulated box with dark absorber plate and fluid riser tubes. Operates at 30°C–80°C (domestic hot water, space heating). Captures both beam and diffuse solar radiation.
+     2. Compound Parabolic Concentrator (CPC): Non-imaging curved mirrors funnel sunlight onto an absorber without continuous tracking; operates up to 100°C–150°C.
+     3. Evacuated Tube Collector (ETC): Double-walled glass tubes with a vacuum between inner and outer tubes, eliminating conduction and convection losses. Operates efficiently at 50°C–150°C, ideal in cold or cloudy climates.
+  B. Concentrating (Sun-Tracking) Collectors (A_a >> A_r, High Concentration Ratio C = A_a / A_r):
+     4. Parabolic Trough Collector (PTC): Linear parabolic mirror focuses sunlight onto a receiver tube along the focal line (1-axis tracking). Reaches 150°C–400°C for industrial process heat and solar thermal power plants.
+     5. Parabolic Dish Reflector (PDR): Point-focus dish with 2-axis tracking focusing sunlight onto a focal receiver (Stirling engine/receiver). Reaches 500°C–1,000°C+.
+     6. Heliostat Field Collector (HFC / Central Receiver Tower): Hundreds of 2-axis tracking mirrors (heliostats) reflect sunlight onto a central tower receiver. Reaches 500°C–1,500°C for utility-scale power generation.`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'Why Decibels Are Logarithmic & How to Combine Noise Sources (مقياس الديسيبل وجمع الأصوات)',
+            body: 'The human ear responds logarithmically across a huge range of intensities—from 10⁻¹² W/m² (a whisper/rustling leaf) up to 1 W/m² (a jet engine, 1 trillion times stronger!). Because dB is logarithmic, you NEVER add dB numbers directly (60 dB + 60 dB ≠ 120 dB!). Instead, you add intensities: two identical 60 dB pumps running together double the acoustic intensity, resulting in 60 + 10·log₁₀(2) = 63 dB.'
+          },
+          {
+            topic: 'Comparing Solar Thermal Collectors: FPC vs. ETC vs. PTC (مقارنة المجمعات الشمسية)',
+            body: '• Flat-Plate Collectors (FPC) are rugged, inexpensive, and ideal for standard domestic hot water (45°C–65°C) in sunny climates.\n• Evacuated Tube Collectors (ETC) use a thermos-bottle vacuum to prevent heat loss to cold ambient air, outperforming FPCs when high temperatures (>70°C) or cold outdoor temperatures are involved.\n• Concentrating Collectors (PTC, PDR, HFC) use mirrors to focus direct beam sunlight onto a small receiver, minimizing thermal loss area so temperatures can exceed 400°C–1000°C, but they require mechanical sun-tracking systems and cannot focus diffuse cloudy light.'
+          }
+        ],
+        formulas: [
+          {
+            name: 'Sound Intensity Level (dB) & Combining Identical Sources',
+            latex: 'L_I = 10 \\log_{10}\\left(\\frac{I}{I_0}\\right), \\quad L_{\\text{total}} = 10 \\log_{10}\\left(\\sum_{i=1}^{N} 10^{L_i/10}\\right)',
+            symbols: [
+              { sym: 'L_I', desc: 'Sound intensity level', unit: 'dB' },
+              { sym: 'I', desc: 'Sound intensity', unit: 'W/m²' },
+              { sym: 'I₀', desc: 'Reference threshold intensity (10⁻¹²)', unit: 'W/m²' }
+            ]
+          },
+          {
+            name: "Sabine's Reverberation Time Equation",
+            latex: 'RT_{60} = \\frac{0.161 \\cdot V}{A_{\\text{sabine}}} = \\frac{0.161 \\cdot V}{\\sum (S_i \\cdot \\alpha_i)}',
+            symbols: [
+              { sym: 'RT₆₀', desc: 'Reverberation time for 60 dB decay', unit: 'seconds (s)' },
+              { sym: 'V', desc: 'Room volume', unit: 'm³' },
+              { sym: 'S_i, α_i', desc: 'Surface area and absorption coefficient of surface i', unit: 'm², dimensionless' }
+            ]
+          },
+          {
+            name: 'Solar Collector Concentration Ratio',
+            latex: 'C = \\frac{A_a}{A_r}',
+            symbols: [
+              { sym: 'C', desc: 'Geometric concentration ratio', unit: 'Dimensionless' },
+              { sym: 'A_a', desc: 'Collector aperture area', unit: 'm²' },
+              { sym: 'A_r', desc: 'Receiver/absorber surface area', unit: 'm²' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Problem 3.1: Combining Multiple Mechanical Room Noise Sources',
+            statement: 'A mechanical room contains three pumps operating simultaneously. Pump 1 produces 72 dB, Pump 2 produces 72 dB, and Pump 3 produces 75 dB at the operator station. Calculate the combined sound level in dB.',
+            solution: `1. Formula for combining decibel levels:
+   L_total = 10 · log₁₀(10^(L₁/10) + 10^(L₂/10) + 10^(L₃/10))
+2. Substitution:
+   L_total = 10 · log₁₀(10^7.2 + 10^7.2 + 10^7.5)
+   10^7.2 = 1.5849 × 10⁷
+   10^7.5 = 3.1623 × 10⁷
+   Sum = (1.5849 + 1.5849 + 3.1623) × 10⁷ = 6.3321 × 10⁷
+3. Final Result:
+   L_total = 10 · log₁₀(6.3321 × 10⁷) = 10 × 7.8015 = 78.0 dB`
+          },
+          {
+            title: 'Problem 3.2: Room Reverberation Time (RT60)',
+            statement: 'A lecture hall has dimensions 15 m × 10 m × 4 m (Volume V = 600 m³) and a total sound absorption of A_sabine = 80 m²-sabins. Calculate the reverberation time RT₆₀.',
+            solution: `1. Sabine's Formula:
+   RT₆₀ = 0.161 · V / A_sabine
+2. Substitution:
+   RT₆₀ = (0.161 × 600) / 80 = 96.6 / 80 = 1.21 seconds`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'If two identical chillers each produce 80 dB at a point, what is the combined sound level when both operate together?',
+            options: ['160 dB', '83 dB', '90 dB', '80 dB'],
+            correctIndex: 1,
+            explanation: 'Doubling acoustic intensity adds 10·log₁₀(2) ≈ 3.01 dB, so 80 dB + 80 dB = 83 dB.'
+          },
+          {
+            question: 'How does Active Noise Control (ANC) cancel unwanted low-frequency noise in HVAC ducts?',
+            options: ['By lining the duct with thick concrete', 'By generating a sound wave of equal amplitude and 180° inverted phase (destructive interference)', 'By increasing air velocity past Mach 1', 'By sealing the duct completely'],
+            correctIndex: 1,
+            explanation: 'ANC uses microphones and speakers to emit an anti-noise wave 180° out of phase with the noise wave, canceling it via destructive interference.'
+          },
+          {
+            question: 'Which solar collector uses a vacuum space between concentric glass tubes to minimize convective and conductive heat loss?',
+            options: ['Flat-Plate Collector (FPC)', 'Evacuated Tube Collector (ETC)', 'Unglazed Pool Collector', 'Parabolic Dish Reflector (PDR)'],
+            correctIndex: 1,
+            explanation: 'Evacuated Tube Collectors (ETC) evacuate air between the outer glass tube and inner absorber tube, eliminating conduction and convection losses.'
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MODULE 4: WATER SUPPLY SYSTEM & PUMPS (File 4)
+      // =========================================================================
+      {
+        id: 'lec-4',
+        badge: 'Module 4',
+        title: 'Building Water Supply Systems & Pumps',
+        arTitle: 'أنظمة إمداد المياه في المباني والمضخات',
+        subtitle: 'Building Supply, Water Meter, Main, Riser, Fixture Branches, Hydrostatic Pressure, Friction Loss, Water Hammer, Cavitation, Recirculation & Pumps (TDH)',
+        slides: [
+          {
+            slideNum: 'Slide 1–5',
+            heading: 'Plumbing Supply Components & Rigid-Pipe Distribution',
+            content: `• Building Water Supply Components:
+  1. Building Service Pipe: Connects municipal water main (or private well/storage tank) to the building.
+  2. Water Meter & Curb Stop / Main Shutoff Valve: Measures consumption and isolates building supply.
+  3. Building Main: Principal horizontal distribution artery in the basement/ceiling feeding vertical risers.
+  4. Riser: Vertical water supply pipe extending one full story or more to convey water upward to branches.
+  5. Fixture Branch: Horizontal supply pipe running from a riser to serve a group of fixtures (e.g., bathroom group).
+  6. Fixture Connection (Supply Riser/Tube): Final short pipe connecting the fixture branch to an individual fixture valve/faucet.
+• Rigid-Pipe Distribution Materials:
+  - Copper (Types K, L, M — Type K thickest for underground, Type L standard interior), PEX (cross-linked polyethylene — flexible, freeze-resistant), CPVC, PPR (polypropylene random copolymer — fused joints), Galvanized Steel (legacy).
+  - Rigid pipes must be properly supported with hangers/clamps at code-mandated intervals to prevent sagging and allow thermal movement.`
+          },
+          {
+            slideNum: 'Slide 6–10',
+            heading: 'Hydrostatic Pressure, Friction Losses, Velocity, Cavitation & Water Hammer',
+            content: `• Hydrostatic Pressure:
+  - Pressure exerted by a static column of water due to gravity: P = ρ · g · h.
+  - Rule of thumb: Every 10 meters of vertical water height = 98.1 kPa ≈ 1 bar ≈ 14.2 psi (or 1 ft of water = 0.433 psi).
+  - Typical acceptable fixture pressure range: 140 kPa (20 psi) minimum to 550 kPa (80 psi) maximum. Above 550 kPa (80 psi), a Pressure-Reducing Valve (PRV) is mandatory.
+• Friction Losses & Water Velocity:
+  - As water flows through pipes, valves, and fittings, wall friction and turbulence cause pressure drop (head loss h_f).
+  - Darcy-Weisbach Equation: h_f = f · (L / D) · (V² / (2g)).
+  - Recommended Design Water Velocity: 1.2 to 2.4 m/s (4 to 8 ft/s) for cold water; ≤ 1.5 m/s (5 ft/s) for hot water to prevent pipe erosion-corrosion and flow noise.
+• Cavitation:
+  - Formation and violent collapse of vapor bubbles when local liquid pressure drops below its vapor pressure (e.g., at pump suction eye or high-velocity valve throats), causing severe pitting damage, noise, and vibration. Prevented by maintaining adequate Net Positive Suction Head (NPSH_A > NPSH_R).
+• Cross-Connections & Backflow Prevention:
+  - Any physical link between potable water and non-potable/contaminated water. Protected via Air Gaps, Vacuum Breakers, and Reduced Pressure Zone (RPZ) Backflow Preventers.
+• Water Hammer (Hydraulic Shock):
+  - Pressure surge/shockwave caused when moving water is suddenly stopped by a fast-closing valve (solenoid or quarter-turn valve). Controlled by Water Hammer Arrestors (air/nitrogen cushion chambers) and limiting flow velocity.`
+          },
+          {
+            slideNum: 'Slide 11–14',
+            heading: 'Thermal Expansion, Viscosity, Pipe Insulation & Hot Water Recirculation',
+            content: `• Thermal Expansion in Closed Plumbing Systems:
+  - Heating water from 10°C to 60°C increases its volume by ~1.7%. In a closed system (with a check valve/PRV), this causes dangerous pressure spikes unless a Thermal Expansion Tank (diaphragm tank) and Temperature & Pressure (T&P) Relief Valve are installed.
+• Fluid Viscosity:
+  - Resistance of a fluid to shear/flow. Water viscosity decreases significantly as temperature rises (hot water flows with less friction loss than cold water).
+• Pipe Insulation:
+  - Prevents heat loss from hot water pipes, prevents condensation/sweating on cold water pipes, and prevents freezing in unconditioned spaces.
+• Hot Water Recirculating Systems:
+  - A dedicated return loop with a small low-head circulator pump (controlled by aquastat or timer) continuously circulates hot water back to the water heater so fixtures receive instant hot water without wasting cold water down the drain.`
+          },
+          {
+            slideNum: 'Slide 15–18',
+            heading: 'Pumps: Centrifugal Pumps, Series vs. Parallel Operation, Capacity & TDH',
+            content: `• Centrifugal Pumps:
+  - Convert rotational kinetic energy from an electric motor impeller into hydrodynamic pressure energy.
+• Parallel vs. Series Pump Operation:
+  - Pumps in Parallel: Doubles the flow rate (Q_total = Q₁ + Q₂) at the SAME head (H_total = H). Used for variable-demand booster systems.
+  - Pumps in Series: Doubles the head/pressure (H_total = H₁ + H₂) at the SAME flow rate (Q_total = Q). Used for high-rise buildings requiring high elevation lift.
+• Pump Capacity (Q): Volumetric flow rate [m³/s, L/s, or GPM].
+• Total Dynamic Head (TDH): Total equivalent height of fluid the pump must overcome:
+  TDH = H_static + H_friction + H_pressure + H_velocity
+  - Where H_static = Z_discharge - Z_suction (static elevation lift), H_friction = pipe + fitting head losses, H_pressure = (P_2 - P_1)/(ρg).
+• Pump Hydraulic Power & Shaft Brake Power:
+  - Water (Hydraulic) Power: P_w = ρ · g · Q · TDH [Watts].
+  - Shaft / Brake Power: P_shaft = P_w / η_pump [Watts].
+  - Electrical Input Power: P_elec = P_shaft / η_motor [Watts].`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'Understanding Total Dynamic Head (TDH) of a Pump (فهم الضاغط الديناميكي الكلي للمضخة)',
+            body: 'Imagine pumping water from an underground cistern to a rooftop tank 30 meters high. The pump has to do three jobs: (1) Lift the water against gravity by 30 meters (Static Head), (2) Overcome friction drag inside the pipes, elbows, and check valves (Friction Head), and (3) Deliver any required residual pressure at the discharge nozzle (Pressure Head). Adding these together in meters of water column gives the Total Dynamic Head (TDH), which is the exact head rating you look up on a manufacturer’s pump curve!'
+          },
+          {
+            topic: 'Series vs. Parallel Pumps in High-Rise Buildings (توصيل المضخات على التوالي والتوازي)',
+            body: 'Think of pumps just like batteries or resistors: connecting two identical pumps in SERIES stacks their pressure/head (2× Head, 1× Flow) to push water up a 25-story skyscraper. Connecting two identical pumps in PARALLEL combines their flow capacity (2× Flow, 1× Head) so one pump runs during low night demand and the second kicks in during peak morning shower hours.'
+          }
+        ],
+        formulas: [
+          {
+            name: 'Hydrostatic Pressure & Darcy-Weisbach Head Loss',
+            latex: 'P = \\rho \\cdot g \\cdot h, \\qquad h_f = f \\cdot \\frac{L}{D} \\cdot \\frac{V^2}{2g}',
+            symbols: [
+              { sym: 'P', desc: 'Hydrostatic gauge pressure', unit: 'Pa (N/m²)' },
+              { sym: 'ρ', desc: 'Fluid density (water ≈ 1000)', unit: 'kg/m³' },
+              { sym: 'h_f', desc: 'Friction head loss', unit: 'm' },
+              { sym: 'f', desc: 'Darcy friction factor', unit: 'Dimensionless' },
+              { sym: 'V', desc: 'Flow velocity (V = Q / A)', unit: 'm/s' }
+            ]
+          },
+          {
+            name: 'Total Dynamic Head (TDH) & Pump Power',
+            latex: '\\text{TDH} = H_{\\text{static}} + H_{\\text{friction}} + \\frac{P_2 - P_1}{\\rho g}, \\qquad P_{\\text{shaft}} = \\frac{\\rho \\cdot g \\cdot Q \\cdot \\text{TDH}}{\\eta_{\\text{pump}}}',
+            symbols: [
+              { sym: 'TDH', desc: 'Total Dynamic Head', unit: 'm' },
+              { sym: 'Q', desc: 'Volumetric flow rate', unit: 'm³/s' },
+              { sym: 'η_pump', desc: 'Pump hydraulic/mechanical efficiency', unit: 'Decimal (0–1)' },
+              { sym: 'P_shaft', desc: 'Required shaft brake power', unit: 'W' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Problem 4.1: High-Rise Static Pressure & PRV Requirement',
+            statement: 'A rooftop water tank supplies a ground-floor apartment 45 meters below the tank water surface. Calculate the static water pressure at the ground-floor fixture in kPa and bar, and state whether a Pressure-Reducing Valve (PRV) is required (max allowable fixture pressure = 550 kPa).',
+            solution: `1. Hydrostatic Pressure Equation:
+   P = ρ · g · h
+2. Substitution (ρ = 1,000 kg/m³, g = 9.81 m/s², h = 45 m):
+   P = 1,000 × 9.81 × 45 = 441,450 Pa = 441.45 kPa
+3. Convert to bar (1 bar = 100 kPa):
+   P = 441.45 / 100 = 4.41 bar (≈ 64 psi)
+4. Code Assessment:
+   Since 441.45 kPa < 550 kPa (80 psi), a Pressure-Reducing Valve (PRV) is NOT strictly required for this floor (though buildings taller than ~56 m will exceed 550 kPa and require PRVs).`
+          },
+          {
+            title: 'Problem 4.2: Booster Pump Total Dynamic Head (TDH) & Motor Power',
+            statement: 'A booster pump delivers Q = 0.015 m³/s (15 L/s) of water from an open ground reservoir to a rooftop tank 28 m higher. Total friction head loss in the suction and discharge piping is 6.5 m, and the tank is open to atmosphere. If pump efficiency is η_pump = 72% and motor efficiency is η_motor = 90%, find TDH, hydraulic power, shaft power, and electrical input power.',
+            solution: `1. Total Dynamic Head (TDH):
+   TDH = H_static + H_friction + ΔP/(ρg) = 28 + 6.5 + 0 = 34.5 m
+2. Hydraulic (Water) Power:
+   P_w = ρ · g · Q · TDH = 1,000 × 9.81 × 0.015 × 34.5 = 5,076.7 W = 5.08 kW
+3. Pump Shaft Power:
+   P_shaft = P_w / η_pump = 5.0767 / 0.72 = 7.05 kW
+4. Electrical Motor Input Power:
+   P_elec = P_shaft / η_motor = 7.051 / 0.90 = 7.83 kW`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'What phenomenon occurs when local liquid pressure inside a pump suction drops below the liquid vapor pressure, forming collapsing vapor bubbles?',
+            options: ['Water Hammer', 'Cavitation', 'Thermal Stratification', 'Laminar Flow'],
+            correctIndex: 1,
+            explanation: 'Cavitation occurs when local pressure falls below vapor pressure; the violent implosion of vapor bubbles pits and destroys pump impellers.'
+          },
+          {
+            question: 'Connecting two identical centrifugal pumps in SERIES results in:',
+            options: ['Double the flow rate at the same head', 'Double the head (pressure) at the same flow rate', 'Double both flow rate and head', 'Half the total head'],
+            correctIndex: 1,
+            explanation: 'In series operation, the discharge of Pump 1 feeds the suction of Pump 2, summing their heads (H_total = H₁ + H₂) at the same flow rate.'
+          },
+          {
+            question: 'Why must a thermal expansion tank be installed on a closed domestic hot water system?',
+            options: ['To cool down the hot water', 'To absorb the ~1.7% volume expansion of heated water and prevent dangerous over-pressure', 'To filter chlorine from water', 'To increase water hammer'],
+            correctIndex: 1,
+            explanation: 'Water is nearly incompressible; heating it in a closed system with a backflow preventer/PRV causes rapid pressure spikes unless an expansion tank absorbs the extra volume.'
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MODULE 5: HOT WATER DEMAND & SOLAR WATER-HEATING SYSTEMS (File 5)
+      // =========================================================================
+      {
+        id: 'lec-5',
+        badge: 'Module 5',
+        title: 'Hot Water Demand & Solar Water-Heating Systems',
+        arTitle: 'حسابات المياه الساخنة وأنظمة التسخين الشمسي',
+        subtitle: 'Hot Water Demand & Consumption, Storage Tank Thermal Analysis, Direct vs Indirect SWH, Passive Thermosyphon vs Active Closed-Loop, Collector Efficiency & Heat Exchangers',
+        slides: [
+          {
+            slideNum: 'Slide 1–4',
+            heading: 'Hot Water Demand & Consumption Estimation',
+            content: `• Domestic Hot Water (DHW) Design Parameters:
+  - Cold water inlet temperature (T_cold): typically 10°C–20°C depending on season/region.
+  - Hot water storage temperature (T_hot): 60°C (140°F) to prevent Legionella bacteria growth; tempered via thermostatic mixing valve to 43°C–49°C (110°F–120°F) at fixtures to prevent scalding.
+• Typical Daily Hot Water Consumption Guidelines (at 60°C):
+  - Residential Apartment / House: 40–60 Liters/person/day.
+  - Hotel (Luxury / Standard): 80–120 Liters/guest/day.
+  - Hospital: 100–150 Liters/bed/day.
+  - Office Building: 5–10 Liters/employee/day.
+  - Gymnasium / Sports Club: 30–50 Liters/user/day.
+• Daily Thermal Energy Required for Hot Water Heating:
+  Q_DHW = m_water · C_p · (T_hot - T_cold) = (V_daily · ρ) · C_p · (T_hot - T_cold).`
+          },
+          {
+            slideNum: 'Slide 5–8',
+            heading: 'Thermal Storage Tanks & Energy Balance Analysis',
+            content: `• Purpose of Hot Water Storage Tanks:
+  - Bridges the time mismatch between solar radiation availability (midday peak) and hot water demand (morning/evening peaks).
+  - Thermal Stratification: Hotter, less dense water rises to the top of a vertical tank (feeding the load), while colder, denser water stays at the bottom (feeding the solar collector), maximizing collector efficiency!
+• Transient Energy Balance of a Well-Mixed Storage Tank:
+  (m · C_p)_tank · (dT_tank / dt) = Q̇_u - Q̇_load - Q̇_loss
+  - Q̇_u = Useful solar energy gain delivered from collector [W].
+  - Q̇_load = Heat rate extracted by hot water demand = ṁ_load · C_p · (T_tank - T_cold) [W].
+  - Q̇_loss = Standby conductive/convective heat loss through tank insulation = (U · A)_tank · (T_tank - T_ambient) [W].`
+          },
+          {
+            slideNum: 'Slide 9–13',
+            heading: 'Direct vs. Indirect & Passive Thermosyphon vs. Active Solar Water Heaters',
+            content: `• Direct (Open-Loop) vs. Indirect (Closed-Loop) Systems:
+  - Direct System: Potable domestic water circulates directly through the solar collector. High thermal efficiency, lower cost, suitable for warm climates without freezing or hard-water scaling (e.g., Egypt).
+  - Indirect System: A heat-transfer fluid (water-glycol antifreeze solution) circulates in a closed collector loop and transfers heat to potable water via a Heat Exchanger (internal coil or external plate HX). Required in freezing climates or areas with hard/corrosive water.
+• Passive Thermosyphon vs. Active Pumped Systems:
+  - Passive Thermosyphon System: No pump or controller! The storage tank is mounted ABOVE the solar collector. As water heats in the collector, its density drops and it rises naturally into the top of the tank while cooler water from the tank bottom sinks into the collector header.
+  - Active Pumped System: Uses a differential temperature controller (ΔT controller) and circulator pump to move fluid whenever T_collector_out - T_tank_bottom > ΔT_on (typically 5°C–8°C), and stops when ΔT < ΔT_off (typically 2°C). Allows ground/basement tank placement.`
+          },
+          {
+            slideNum: 'Slide 14–18',
+            heading: 'Solar Collector Thermal Efficiency (Hottel-Whillier-Bliss Equation) & Heat Exchangers',
+            content: `• Useful Heat Gain of a Solar Collector (Hottel-Whillier-Bliss Equation):
+  Q̇_u = A_c · F_R · [ G_t · (τ·α) - U_L · (T_i - T_a) ]
+  - A_c: Collector gross/aperture area [m²].
+  - F_R: Collector heat removal factor (0 < F_R < 1).
+  - G_t: Total incident solar irradiance on collector plane [W/m²].
+  - (τα): Effective transmittance-absorptance product (optical efficiency).
+  - U_L: Collector overall heat loss coefficient [W/(m²·K)].
+  - T_i: Fluid inlet temperature [°C]; T_a: Ambient air temperature [°C].
+• Instantaneous Collector Thermal Efficiency (η_c):
+  η_c = Q̇_u / (A_c · G_t) = F_R · (τ·α) - F_R · U_L · [(T_i - T_a) / G_t]
+  - Plotting η_c vs. (T_i - T_a)/G_t yields a straight line with y-intercept = F_R(τα) (optical efficiency) and slope = -F_R·U_L (thermal loss parameter).
+• Heat Exchanger Factor (F'_R / F_R):
+  - Adding an indirect heat exchanger slightly reduces collector efficiency because the collector must operate at a higher temperature than the tank to drive heat across the exchanger.`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'How a Passive Thermosyphon Solar Water Heater Works Without Electricity (السخان الشمسي بالثرموسيفون)',
+            body: 'You see these on rooftops across Egypt: a flat-plate or evacuated-tube collector tilted toward the south with a horizontal cylindrical tank sitting right above its top edge. Sunlight heats the water inside the collector tubes, making it expand and become slightly lighter (less dense) than the cold water in the tank. Buoyancy pushes the warm water up into the tank while cold water drops down to take its place—zero pumps, zero electricity, and self-regulating flow!'
+          },
+          {
+            topic: 'Reading the Collector Efficiency Curve (منحنى كفاءة المجمع الشمسي)',
+            body: 'The Hottel-Whillier-Bliss equation η_c = F_R(τα) - F_R·U_L·(T_i - T_a)/G_t tells us everything about collector performance: when fluid inlet temperature T_i equals ambient temperature T_a, there is zero heat loss to the surroundings, so efficiency hits its maximum optical value F_R(τα) (around 75%–80%). As T_i gets much hotter than outdoor air T_a, heat losses U_L(T_i - T_a) grow and efficiency slopes downward.'
+          }
+        ],
+        formulas: [
+          {
+            name: 'Daily Domestic Hot Water Heating Energy',
+            latex: 'Q_{\\text{DHW}} = m \\cdot C_p \\cdot (T_{\\text{hot}} - T_{\\text{cold}})',
+            symbols: [
+              { sym: 'Q_DHW', desc: 'Daily thermal energy needed for hot water', unit: 'kJ/day or kWh/day' },
+              { sym: 'm', desc: 'Daily mass of hot water consumed (ρ · V)', unit: 'kg/day' },
+              { sym: 'C_p', desc: 'Specific heat of water (4.186)', unit: 'kJ/(kg·K)' }
+            ]
+          },
+          {
+            name: 'Hottel-Whillier-Bliss Useful Solar Gain & Collector Efficiency',
+            latex: '\\dot{Q}_u = A_c F_R \\left[ G_t (\\tau\\alpha) - U_L (T_i - T_a) \\right], \\qquad \\eta_c = \\frac{\\dot{Q}_u}{A_c G_t} = F_R(\\tau\\alpha) - F_R U_L \\frac{T_i - T_a}{G_t}',
+            symbols: [
+              { sym: 'Q̇_u', desc: 'Useful solar heat gain rate', unit: 'W' },
+              { sym: 'A_c', desc: 'Collector aperture area', unit: 'm²' },
+              { sym: 'F_R', desc: 'Collector heat removal factor', unit: 'Dimensionless' },
+              { sym: 'G_t', desc: 'Incident solar irradiance on tilted surface', unit: 'W/m²' },
+              { sym: '(τα)', desc: 'Transmittance-absorptance product', unit: 'Dimensionless' },
+              { sym: 'U_L', desc: 'Overall collector heat loss coefficient', unit: 'W/(m²·K)' }
+            ]
+          },
+          {
+            name: 'Storage Tank Transient Energy Balance',
+            latex: '(m C_p)_{\\text{tank}} \\frac{dT_{\\text{tank}}}{dt} = \\dot{Q}_u - \\dot{Q}_{\\text{load}} - (UA)_{\\text{tank}}(T_{\\text{tank}} - T_{\\text{amb}})',
+            symbols: [
+              { sym: '(mC_p)_tank', desc: 'Thermal capacitance of water in tank', unit: 'J/K' },
+              { sym: 'Q̇_load', desc: 'Rate of heat drawn by building hot water load', unit: 'W' },
+              { sym: '(UA)_tank', desc: 'Overall heat loss conductance of tank walls', unit: 'W/K' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Problem 5.1: Sizing Solar Collector Area for a Residential Building',
+            statement: 'A residential building with 20 occupants requires 50 Liters/person/day of hot water heated from T_cold = 15°C to T_hot = 60°C. Average daily solar irradiation on the collector plane is H_t = 5.5 kWh/(m²·day), and the average daily solar system efficiency is η_sys = 52%. Calculate the daily thermal energy demand (in kWh/day) and the required solar collector area A_c.',
+            solution: `1. Total Daily Hot Water Mass:
+   V_daily = 20 persons × 50 L/person = 1,000 L/day → m = 1,000 kg/day
+2. Daily Thermal Energy Required (Q_DHW):
+   Q_DHW = m · C_p · (T_hot - T_cold)
+   Q_DHW = 1,000 × 4.186 × (60 - 15) = 188,370 kJ/day
+   Convert to kWh/day (1 kWh = 3,600 kJ):
+   Q_DHW = 188,370 / 3,600 = 52.33 kWh/day
+3. Required Solar Collector Area (A_c):
+   Q_DHW = A_c · H_t · η_sys
+   A_c = 52.33 / (5.5 × 0.52) = 52.33 / 2.86 = 18.30 m²`
+          },
+          {
+            title: 'Problem 5.2: Instantaneous Useful Gain & Efficiency of a Flat-Plate Collector',
+            statement: 'A flat-plate solar collector of area A_c = 4.0 m² has F_R(τα) = 0.78 and F_R·U_L = 4.5 W/(m²·K). Under solar irradiance G_t = 850 W/m², ambient air temperature T_a = 25°C, and water inlet temperature T_i = 45°C, determine the instantaneous useful heat gain Q̇_u and thermal efficiency η_c.',
+            solution: `1. Useful Heat Gain Equation:
+   Q̇_u = A_c · [ F_R(τα)·G_t - F_R·U_L·(T_i - T_a) ]
+2. Substitution:
+   Q̇_u = 4.0 × [ (0.78 × 850) - 4.5 × (45 - 25) ]
+   Q̇_u = 4.0 × [ 663.0 - 90.0 ] = 4.0 × 573.0 = 2,292 W (2.29 kW)
+3. Instantaneous Collector Efficiency:
+   η_c = Q̇_u / (A_c · G_t) = 2,292 / (4.0 × 850) = 2,292 / 3,400 = 0.674 = 67.4%`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'In a passive thermosyphon solar water heater, where must the storage tank be located relative to the solar collector?',
+            options: ['Below the collector in the basement', 'Above the top header of the solar collector', 'At the exact same elevation horizontally', 'Inside the collector glass cover'],
+            correctIndex: 1,
+            explanation: 'Thermosyphon circulation relies on buoyancy: heated water becomes less dense and rises naturally into a storage tank positioned above the collector.'
+          },
+          {
+            question: 'Why is an indirect (closed-loop) solar water heating system with a glycol heat exchanger used in cold climates?',
+            options: ['To increase water pressure', 'To prevent water inside the collector tubes from freezing and bursting during winter nights', 'To eliminate the storage tank', 'To reduce solar absorption'],
+            correctIndex: 1,
+            explanation: 'In freezing climates, circulating an antifreeze glycol-water mixture through the outdoor collector prevents freeze damage while transferring heat to domestic water via a heat exchanger.'
+          },
+          {
+            question: 'What is the recommended minimum hot water storage temperature to prevent the growth of Legionella bacteria?',
+            options: ['35°C (95°F)', '45°C (113°F)', '60°C (140°F)', '95°C (203°F)'],
+            correctIndex: 2,
+            explanation: 'Storing domestic hot water at 60°C (140°F) kills Legionella bacteria, while thermostatic mixing valves temper delivery water down to ~45°C–49°C to prevent scalding.'
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MODULE 6: COMPREHENSIVE SOLVED EXAMPLES BANK (File 6 - 41 Examples)
+      // =========================================================================
+      {
+        id: 'lec-6',
+        badge: 'Module 6',
+        title: 'Comprehensive Worked Examples Bank (Modules 1–5)',
+        arTitle: 'بنك المسائل المحلولة الشامل (41 مسألة تطبيقية)',
+        subtitle: 'Structured Step-by-Step Engineering Solutions (Equation First → Substitution → Result) Across Heat Transfer, Building Envelope, Pumps & Solar Heating',
+        slides: [
+          {
+            slideNum: 'Section A (Ex 1–10)',
+            heading: 'Heat Transfer & Thermodynamics Worked Examples (1–10)',
+            content: `• Methodology Rule (Dr. Islam M. Mesallam): Always write the governing symbolic equation FIRST, verify unit consistency (convert °C to K for radiation, cm/mm to meters, Liters/min to m³/s), then substitute numerical values.
+• Key Solved Cases Covered in Section A:
+  - Ex 1–3: Temperature scale conversions (°C ↔ °F ↔ K ↔ °R) and ΔT equivalence.
+  - Ex 4–5: Sensible heating of water/air and multi-stage phase change (ice → water → steam).
+  - Ex 6–7: 1D steady-state conduction through planar walls, glass windows, and cylindrical pipe insulation.
+  - Ex 8–9: Natural and forced convection from heated plates, roofs, and building facades.
+  - Ex 10: Combined convection + radiation heat loss from industrial boilers and uninsulated pipes.`
+          },
+          {
+            slideNum: 'Section B (Ex 11–20)',
+            heading: 'Thermal Resistance Networks & Building Science Examples (11–20)',
+            content: `• Key Solved Cases Covered in Section B:
+  - Ex 11–14: Series thermal resistance networks for multi-layer masonry walls (plaster + brick + XPS insulation + cladding) including interior/exterior air film resistances.
+  - Ex 15–16: Parallel-series thermal bridging analysis (wood/steel studs vs. insulated cavities) and area-weighted overall U_avg = (U₁A₁ + U₂A₂) / (A₁ + A₂).
+  - Ex 17–18: Window assembly heat gain (conduction U·A·ΔT + solar radiation SHGC·A·G_t).
+  - Ex 19–20: Dew-point condensation check inside walls and vapor barrier placement analysis.`
+          },
+          {
+            slideNum: 'Section C (Ex 21–31)',
+            heading: 'Water Supply Hydraulics, Pipe Sizing & Pump Selection Examples (21–31)',
+            content: `• Key Solved Cases Covered in Section C:
+  - Ex 21–23: Hydrostatic pressure calculations in multi-story buildings and Pressure-Reducing Valve (PRV) zoning.
+  - Ex 24–26: Pipe diameter selection from flow rate Q and allowable velocity V (D = √(4Q / πV)) and Darcy-Weisbach friction head loss h_f.
+  - Ex 27–28: Equivalent length of fittings (elbows, gate/globe valves, tees) added to straight pipe length.
+  - Ex 29–31: Total Dynamic Head (TDH), hydraulic power, brake shaft power, motor electrical power, and series vs. parallel pump operating point evaluation.`
+          },
+          {
+            slideNum: 'Section D (Ex 32–41)',
+            heading: 'Hot Water Demand, Tank Energy Balance & Solar Thermal Examples (32–41)',
+            content: `• Key Solved Cases Covered in Section D:
+  - Ex 32–34: Daily hot water consumption for apartments, hotels, and hospitals; mixing valve mass-balance calculations (m_hot·T_hot + m_cold·T_cold = m_mix·T_mix).
+  - Ex 35–37: Storage tank standby heat loss Q̇_loss = (UA)_tank·(T_tank - T_amb) and temperature drop over an overnight unheated period.
+  - Ex 38–41: Hottel-Whillier-Bliss collector useful energy gain Q̇_u, collector efficiency η_c, stagnation temperature calculation (setting Q̇_u = 0 → T_stag = T_a + G_t(τα)/U_L), and required solar array sizing.`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'Standard Engineering Problem-Solving Protocol (خطوات الحل الهندسي النموذجي)',
+            body: 'In all 41 worked examples of Module 6, credit is earned by following a strict engineering structure: (1) List Given Data and convert all units to standard SI (m, kg, s, K, W, Pa); (2) State Assumptions (steady-state, 1D heat flow, constant properties); (3) Write the Symbolic Governing Equation before plugging in numbers; (4) Substitute values with units and compute the final answer clearly boxed.'
+          },
+          {
+            topic: 'Thermostatic Mixing Valve Mass & Energy Balance (معادلة خلط المياه الساخنة والباردة)',
+            body: 'When hot water stored at 60°C is mixed with cold water at 15°C to deliver safe shower water at 42°C, conservation of mass (m_mix = m_hot + m_cold) and conservation of energy (m_hot·T_hot + m_cold·T_cold = m_mix·T_mix) immediately tell us the exact hot-to-cold flow ratio: m_hot / m_mix = (42 - 15) / (60 - 15) = 27 / 45 = 60% hot water and 40% cold water.'
+          }
+        ],
+        formulas: [
+          {
+            name: 'Area-Weighted Average U-Factor (Thermal Bridging)',
+            latex: 'U_{\\text{avg}} = \\frac{\\sum U_i A_i}{\\sum A_i} = \\frac{U_1 A_1 + U_2 A_2}{A_1 + A_2}',
+            symbols: [
+              { sym: 'U_avg', desc: 'Overall area-weighted U-factor', unit: 'W/(m²·K)' },
+              { sym: 'U_1, A_1', desc: 'U-factor and area of insulated cavity path', unit: 'W/(m²·K), m²' },
+              { sym: 'U_2, A_2', desc: 'U-factor and area of structural stud/bridge path', unit: 'W/(m²·K), m²' }
+            ]
+          },
+          {
+            name: 'Pipe Diameter from Flow Rate & Design Velocity',
+            latex: 'Q = A \\cdot V = \\frac{\\pi D^2}{4} V \\implies D = \\sqrt{\\frac{4 Q}{\\pi V}}',
+            symbols: [
+              { sym: 'Q', desc: 'Volumetric flow rate', unit: 'm³/s' },
+              { sym: 'D', desc: 'Internal pipe diameter', unit: 'm' },
+              { sym: 'V', desc: 'Mean fluid velocity', unit: 'm/s' }
+            ]
+          },
+          {
+            name: 'Solar Collector Stagnation Temperature (Zero Flow)',
+            latex: 'T_{\\text{stag}} = T_a + \\frac{G_t (\\tau\\alpha)}{U_L}',
+            symbols: [
+              { sym: 'T_stag', desc: 'Maximum absorber stagnation temperature when Q̇_u = 0', unit: '°C' },
+              { sym: 'T_a', desc: 'Ambient air temperature', unit: '°C' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Worked Example 6.1 (Thermal Bridging): Stud Wall U_avg',
+            statement: 'A 30 m² wall consists of 85% insulated cavity (R\'\'_cavity = 2.50 m²·K/W) and 15% wooden framing studs (R\'\'_stud = 0.95 m²·K/W). Calculate the area-weighted overall U_avg and heat transfer rate for ΔT = 20 K.',
+            solution: `1. Calculate U-factor for each parallel path:
+   U_cavity = 1 / 2.50 = 0.400 W/(m²·K)
+   U_stud = 1 / 0.95 = 1.053 W/(m²·K)
+2. Area-Weighted U_avg:
+   U_avg = (0.85 × 0.400) + (0.15 × 1.053) = 0.340 + 0.158 = 0.498 W/(m²·K)
+3. Total Heat Transfer Rate:
+   Q̇ = U_avg · A · ΔT = 0.498 × 30 × 20 = 298.8 W`
+          },
+          {
+            title: 'Worked Example 6.2 (Pipe Sizing): Main Supply Pipe Diameter',
+            statement: 'A building water main must carry a peak flow rate of Q = 4.5 L/s at a design velocity not exceeding V = 1.8 m/s. Calculate the minimum required internal pipe diameter in millimeters.',
+            solution: `1. Convert Q to m³/s:
+   Q = 4.5 L/s = 0.0045 m³/s
+2. Pipe Diameter Equation:
+   D = √(4 · Q / (π · V))
+3. Substitution:
+   D = √(4 × 0.0045 / (3.1416 × 1.8)) = √(0.018 / 5.6549) = √0.003183 = 0.0564 m = 56.4 mm (select standard 63 mm / 2.5-inch pipe).`
+          },
+          {
+            title: 'Worked Example 6.3 (Mixing Valve): Hot & Cold Water Flow Rates',
+            statement: 'A shower requires 12 L/min of tempered water at 40°C. The water heater supplies hot water at 60°C, and the cold supply is at 16°C. Calculate the required flow rates of hot water and cold water.',
+            solution: `1. Energy & Mass Balance Equation:
+   ṁ_hot · T_hot + (ṁ_total - ṁ_hot) · T_cold = ṁ_total · T_mix
+2. Solve for Hot Water Fraction:
+   f_hot = (T_mix - T_cold) / (T_hot - T_cold) = (40 - 16) / (60 - 16) = 24 / 44 = 0.5455 (54.55%)
+3. Flow Rates:
+   Q_hot = 12 × 0.5455 = 6.55 L/min
+   Q_cold = 12 - 6.55 = 5.45 L/min`
+          },
+          {
+            title: 'Worked Example 6.4 (Solar Stagnation): Maximum No-Flow Temperature',
+            statement: 'A solar collector with optical efficiency (τα) = 0.82 and loss coefficient U_L = 5.0 W/(m²·K) is exposed to G_t = 950 W/m² at ambient temperature T_a = 32°C when the circulator pump fails (zero flow). Find its stagnation temperature.',
+            solution: `1. Stagnation Temperature Equation (Q̇_u = 0):
+   T_stag = T_a + [ G_t · (τα) / U_L ]
+2. Substitution:
+   T_stag = 32 + [ 950 × 0.82 / 5.0 ] = 32 + 155.8 = 187.8°C`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'What happens to a solar collector absorber plate when solar irradiance is high and fluid circulation stops completely (stagnation)?',
+            options: ['Its temperature drops to ambient temperature', 'It reaches maximum stagnation temperature T_stag = T_a + G_t(τα)/U_L where heat loss equals solar absorption', 'Its efficiency becomes 100%', 'It freezes immediately'],
+            correctIndex: 1,
+            explanation: 'At zero flow (Q̇_u = 0), absorbed solar energy G_t(τα) must equal thermal loss U_L(T_stag - T_a), driving the collector up to T_stag.'
+          },
+          {
+            question: 'If water volumetric flow rate Q in a pipe is held constant and internal diameter D is doubled, what happens to flow velocity V?',
+            options: ['Velocity doubles', 'Velocity drops to one-fourth (1/4)', 'Velocity drops to one-half (1/2)', 'Velocity stays constant'],
+            correctIndex: 1,
+            explanation: 'Since A = πD²/4, doubling D quadruples cross-sectional area A, so V = Q/A drops to 1/4.'
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MODULE 7: PROPERTIES OF AIR AND WATER VAPOR MIXTURES (File 7)
+      // =========================================================================
+      {
+        id: 'lec-7',
+        badge: 'Module 7',
+        title: 'Properties of Air and Water Vapor Mixtures (Psychrometrics)',
+        arTitle: 'خصائص الهواء وخليط بخار الماء (السيكرومتري)',
+        subtitle: "Dry & Moist Air, Dalton's Law, Amagat's Law, Dry Bulb, Specific Humidity (ω), Relative Humidity (φ), Wet Bulb & WBD, and Psychrometric Chart Reading",
+        slides: [
+          {
+            slideNum: 'Slide 1–5',
+            heading: "Dry Air, Moist Air, Dalton's Law & Amagat's Law",
+            content: `• Atmospheric Air Composition:
+  - Dry Air: Mixture of Nitrogen (78.08%), Oxygen (20.95%), Argon (0.93%), CO₂ (0.04%), and trace gases. Apparent molecular weight M_a = 28.97 kg/kmol; gas constant R_a = 0.287 kJ/(kg·K).
+  - Moist Air: Binary mixture of dry air and water vapor (M_v = 18.015 kg/kmol; R_v = 0.4615 kJ/(kg·K)).
+• Dalton's Law of Partial Pressures:
+  - Total barometric pressure P of moist air equals the sum of the partial pressure of dry air (P_a) and the partial pressure of water vapor (P_v):
+    P = P_a + P_v
+• Amagat's Law of Additive Volumes:
+  - Total volume equals the sum of component partial volumes at total pressure and mixture temperature: V = V_a + V_v.
+• Mole Fractions:
+  - y_a = n_a / n_total = P_a / P, and y_v = n_v / n_total = P_v / P, where y_a + y_v = 1.`
+          },
+          {
+            slideNum: 'Slide 6–10',
+            heading: 'Psychrometric Properties: DBT, Specific Humidity (ω), RH (φ), Dew Point & WBT',
+            content: `1. Dry-Bulb Temperature (DBT or T_db):
+   - Actual temperature of moist air measured by an ordinary thermometer shielded from radiation.
+2. Specific Humidity / Humidity Ratio (ω):
+   - Ratio of the mass of water vapor (m_v) to the mass of dry air (m_a):
+     ω = m_v / m_a = 0.622 · P_v / (P - P_v) [kg_v / kg_da or g_v / kg_da]
+   - Note: 0.622 = M_v / M_a = 18.015 / 28.97.
+3. Relative Humidity (φ or RH):
+   - Ratio of actual water vapor partial pressure (P_v) to the saturation vapor pressure (P_g or P_vs) at the SAME dry-bulb temperature:
+     φ = P_v / P_g (expressed as 0% to 100%).
+   - Saturated Air: φ = 100% (P_v = P_g, ω = ω_s).
+4. Dew-Point Temperature (T_dp):
+   - Temperature at which condensation begins when moist air is cooled at constant pressure and constant specific humidity ω (saturation temperature corresponding to P_v).
+5. Wet-Bulb Temperature (T_wb) & Wet-Bulb Depression (WBD):
+   - T_wb: Temperature measured by a thermometer whose bulb is covered with a water-soaked wick exposed to moving air (adiabatic saturation approximation).
+   - Wet-Bulb Depression: WBD = T_db - T_wb. When air is saturated (RH = 100%), T_db = T_wb = T_dp and WBD = 0.`
+          },
+          {
+            slideNum: 'Slide 11–15',
+            heading: 'Specific Enthalpy of Moist Air & Reading the Psychrometric Chart',
+            content: `• Specific Enthalpy of Moist Air (h):
+  - Total enthalpy per unit mass of dry air [kJ/kg_da]:
+    h = h_a + ω · h_v ≈ C_pa · T_db + ω · (h_g0 + C_pv · T_db)
+    With C_pa = 1.005 kJ/(kg·K), h_g0 = 2,501 kJ/kg (at 0°C), C_pv = 1.86 kJ/(kg·K):
+    h = 1.005 · T_db + ω · (2,501 + 1.86 · T_db) [kJ/kg_da]
+• Structure of the Psychrometric Chart (at standard sea-level pressure P = 101.325 kPa):
+  - Horizontal axis (bottom): Dry-Bulb Temperature (T_db) [°C].
+  - Vertical axis (right): Humidity Ratio / Specific Humidity (ω) [kg_v/kg_da or g_v/kg_da].
+  - Leftmost curved boundary: Saturation Curve (100% RH), where T_db, T_wb, and T_dp scales coincide.
+  - Curved lines sweeping upward to the right: Constant Relative Humidity lines (10%, 20%, ..., 90%).
+  - Diagonal lines sloping downward to the right: Constant Wet-Bulb Temperature (T_wb) and Constant Enthalpy (h) lines.
+  - Steep diagonal lines: Constant Specific Volume (v) lines [m³/kg_da].
+  - Knowing ANY TWO independent properties fixes the state point on the chart!`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'Specific Humidity (ω) vs. Relative Humidity (φ) (الرطوبة النوعية والرطوبة النسبية)',
+            body: 'Students often confuse ω and φ. Specific Humidity (ω) tells you the ACTUAL physical weight of water vapor carried in 1 kg of dry air (e.g., 10 grams of water per kg of dry air). Relative Humidity (φ) tells you how CLOSE the air is to being full (saturated) at its current temperature. Warm summer air can hold way more moisture than cold winter air—so heating cold air without adding water keeps ω constant, while RH (φ) drops dramatically!'
+          },
+          {
+            topic: 'How Wet-Bulb Depression (WBD) Measures Air Dryness (الانخفاض البصيلي الرطب)',
+            body: 'Wrap a wet cotton wick around a thermometer and blow air over it: water evaporates from the wick, absorbing latent heat and cooling the thermometer down to T_wb. If the air is very dry (low RH), rapid evaporation causes a large temperature drop (large WBD = T_db - T_wb). If the air is already 100% humid, no evaporation can occur, so T_wb = T_db and WBD = 0.'
+          }
+        ],
+        formulas: [
+          {
+            name: "Dalton's Law & Specific Humidity (Humidity Ratio)",
+            latex: 'P = P_a + P_v, \\qquad \\omega = \\frac{m_v}{m_a} = 0.622 \\frac{P_v}{P - P_v}',
+            symbols: [
+              { sym: 'P', desc: 'Total atmospheric barometric pressure (101.325 kPa at sea level)', unit: 'kPa' },
+              { sym: 'P_v', desc: 'Partial pressure of water vapor', unit: 'kPa' },
+              { sym: 'ω', desc: 'Specific humidity (humidity ratio)', unit: 'kg_v / kg_da' }
+            ]
+          },
+          {
+            name: 'Relative Humidity & Vapor Pressure',
+            latex: '\\phi = \\frac{P_v}{P_g(T_{\\text{db}})} \\implies P_v = \\phi \\cdot P_g(T_{\\text{db}})',
+            symbols: [
+              { sym: 'φ', desc: 'Relative humidity (0 to 1)', unit: 'Dimensionless (%)' },
+              { sym: 'P_g', desc: 'Saturation vapor pressure of water at T_db', unit: 'kPa' }
+            ]
+          },
+          {
+            name: 'Specific Enthalpy & Specific Volume of Moist Air',
+            latex: 'h = 1.005\\,T_{\\text{db}} + \\omega(2501 + 1.86\\,T_{\\text{db}}), \\qquad v = \\frac{R_a T_{\\text{db}}(\\text{K})}{P - P_v}',
+            symbols: [
+              { sym: 'h', desc: 'Specific enthalpy of moist air per kg dry air', unit: 'kJ/kg_da' },
+              { sym: 'v', desc: 'Specific volume of moist air per kg dry air', unit: 'm³/kg_da' },
+              { sym: 'R_a', desc: 'Gas constant for dry air (0.287)', unit: 'kJ/(kg·K)' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Problem 7.1: Calculating ω, Enthalpy h, and Specific Volume v from T_db and RH',
+            statement: 'Moist air in a classroom at standard atmospheric pressure P = 101.325 kPa has a dry-bulb temperature T_db = 25°C and relative humidity φ = 50%. Given the saturation pressure of water at 25°C is P_g = 3.169 kPa, calculate: (a) vapor partial pressure P_v, (b) specific humidity ω, (c) specific enthalpy h, and (d) specific volume v.',
+            solution: `1. Partial Pressure of Water Vapor (P_v):
+   P_v = φ · P_g = 0.50 × 3.169 = 1.5845 kPa
+2. Specific Humidity (ω):
+   ω = 0.622 · P_v / (P - P_v)
+   ω = 0.622 × 1.5845 / (101.325 - 1.5845) = 0.9856 / 99.7405 = 0.00988 kg_v/kg_da (or 9.88 g/kg_da)
+3. Specific Enthalpy (h):
+   h = 1.005 · T_db + ω · (2,501 + 1.86 · T_db)
+   h = (1.005 × 25) + 0.00988 × (2,501 + 1.86 × 25)
+   h = 25.125 + 0.00988 × 2,547.5 = 25.125 + 25.17 = 50.30 kJ/kg_da
+4. Specific Volume (v):
+   T_db(K) = 25 + 273.15 = 298.15 K
+   v = R_a · T_db(K) / (P - P_v) = (0.287 × 298.15) / 99.7405 = 85.569 / 99.7405 = 0.858 m³/kg_da`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'When moist air is heated sensibly (without adding or removing water vapor), what happens to its Specific Humidity (ω) and Relative Humidity (φ)?',
+            options: ['Both ω and φ increase', 'ω remains constant, while φ decreases', 'ω decreases, while φ remains constant', 'Both ω and φ decrease'],
+            correctIndex: 1,
+            explanation: 'Because no moisture is added or removed, ω = m_v/m_a stays constant; however, warmer air has a higher saturation vapor pressure P_g, so φ = P_v/P_g decreases.'
+          },
+          {
+            question: 'At 100% Relative Humidity (saturated air), which relationship holds true?',
+            options: ['T_db > T_wb > T_dp', 'T_db = T_wb = T_dp (Wet-Bulb Depression = 0)', 'T_dp > T_db', 'Specific humidity ω = 0'],
+            correctIndex: 1,
+            explanation: 'When air is completely saturated, no evaporative cooling can occur at the wet bulb, so Dry-Bulb, Wet-Bulb, and Dew-Point temperatures are identical.'
+          },
+          {
+            question: 'In the formula ω = 0.622 · P_v / (P - P_v), where does the constant 0.622 come from?',
+            options: ['Ratio of molecular weights of water vapor to dry air (18.015 / 28.97)', 'Atmospheric pressure in bars', 'Specific heat of dry air', 'Density of liquid water'],
+            correctIndex: 0,
+            explanation: '0.622 is the ratio of the molar mass of water vapor (18.015 kg/kmol) to the apparent molar mass of dry air (28.97 kg/kmol).'
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MODULE 8: PSYCHROMETRY OF AIR-CONDITIONING PROCESSES (File 8)
+      // =========================================================================
+      {
+        id: 'lec-8',
+        badge: 'Module 8',
+        title: 'Psychrometry of Air-Conditioning Processes',
+        arTitle: 'العمليات السيكرومترية لتكييف الهواء',
+        subtitle: 'Adiabatic Mixing, Basic Conditioning Processes, Cooling & Dehumidifying Coils, Sensible vs Latent Heat, Coil Bypass Factor (BPF), and Design Conditions',
+        slides: [
+          {
+            slideNum: 'Slide 1–5',
+            heading: 'Basic Air-Conditioning Processes on the Psychrometric Chart',
+            content: `• Moving from State 1 to State 2 on the Psychrometric Chart:
+  1. Sensible Heating (Horizontal line to the right →): T_db increases, ω = constant, h increases, φ decreases.
+  2. Sensible Cooling (Horizontal line to the left ←, above T_dp): T_db decreases, ω = constant, h decreases, φ increases.
+  3. Cooling & Dehumidification (Downward and to the left ↙): Air passes over a cold coil whose surface temperature (Apparatus Dew Point, T_ADP) is BELOW the air's dew point. Both T_db and ω decrease; water condenses out (ṁ_w = ṁ_a(ω₁ - ω₂)).
+  4. Heating & Humidification (Upward and to the right ↗): Winter conditioning using heating coil + steam/water humidifier.
+  5. Evaporative Cooling (Adiabatic Saturation along constant T_wb line ↖): Hot dry air passes through a wet pad; T_db drops, ω increases, enthalpy h ≈ constant.
+  6. Chemical Dehumidification (Along constant h line ↘): Desiccant absorbs moisture; ω drops, T_db rises due to latent heat release.`
+          },
+          {
+            slideNum: 'Slide 6–9',
+            heading: 'Adiabatic Mixing of Two Air Streams',
+            content: `• Mixing of Outdoor Ventilation Air (State 1) and Return Room Air (State 2) to form Mixed Air (State 3):
+  - Dry Air Mass Balance: ṁ_a1 + ṁ_a2 = ṁ_a3
+  - Water Vapor Mass Balance: ṁ_a1 · ω₁ + ṁ_a2 · ω₂ = ṁ_a3 · ω₃
+  - Energy Balance: ṁ_a1 · h₁ + ṁ_a2 · h₂ = ṁ_a3 · h₃
+• Lever Rule on Psychrometric Chart:
+  - Mixed state point 3 lies on the straight line connecting State 1 and State 2!
+  - Linear proportions:
+    (h₃ - h₂) / (h₁ - h₂) = (ω₃ - ω₂) / (ω₁ - ω₂) ≈ (T_db3 - T_db2) / (T_db1 - T_db2) = ṁ_a1 / ṁ_a3.`
+          },
+          {
+            slideNum: 'Slide 10–14',
+            heading: 'Cooling & Dehumidifying Coils, Sensible Heat Factor (SHF) & Bypass Factor (BPF)',
+            content: `• Total Cooling Coil Load (Q̇_total):
+  Q̇_total = ṁ_a · (h₁ - h₂) = Q̇_sensible + Q̇_latent
+  - Sensible Cooling Load: Q̇_s = ṁ_a · C_pm · (T_db1 - T_db2) ≈ 1.21 · V̇ · (T_db1 - T_db2) [kW, with V̇ in m³/s].
+  - Latent Cooling Load: Q̇_L = ṁ_a · h_fg · (ω₁ - ω₂) ≈ 3,010 · V̇ · (ω₁ - ω₂) [kW, with V̇ in m³/s].
+  - Sensible Heat Factor (SHF / SHR): SHF = Q̇_s / Q̇_total.
+• Coil Bypass Factor (BPF) & Contact Factor (CF):
+  - Not all air contacts the cold coil fins; a fraction (BPF) bypasses unchanged while (1 - BPF) reaches the Apparatus Dew Point (T_ADP):
+    BPF = (T_db2 - T_ADP) / (T_db1 - T_ADP) = (ω₂ - ω_ADP) / (ω₁ - ω_ADP) = (h₂ - h_ADP) / (h₁ - h_ADP)
+  - Contact Factor: CF = 1 - BPF.
+• Indoor Design Conditions Categories:
+  1. Comfort Air Conditioning: 23°C–25°C DB, 45%–55% RH (homes, offices, hospitals).
+  2. Industrial Air Conditioning: Controlled temperature/RH for textiles, printing, electronics cleanrooms, pharmaceuticals.
+  3. Cold Storage & Refrigeration: Chilled storage (0°C to 10°C, 85%–90% RH for produce) and frozen storage (-18°C to -25°C).`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'Geometric Meaning of Adiabatic Mixing on the Psychrometric Chart (الخلط الأديباتي على الخريطة السيكرومترية)',
+            body: 'When 20% hot outdoor air (State O) mixes with 80% cool return air (State R), you do not even need complex equations to locate the mixed air state M on the chart: simply draw a straight line between O and R, and place point M 20% of the way from R toward O! That lever rule works simultaneously for enthalpy, humidity ratio, and dry-bulb temperature.'
+          },
+          {
+            topic: 'Apparatus Dew Point (ADP) and Coil Bypass Factor (BPF) (معامل التمرير الجانبي للملف)',
+            body: 'Imagine air at 28°C flowing across a chilled-water cooling coil whose average fin surface temperature (ADP) is 10°C. If the coil were infinitely deep, air would exit at 10°C (BPF = 0). Because real coils have finite rows (4 to 8 rows), some air slips between the fins without touching them, exiting at say 13°C. Here, BPF = (13 - 10)/(28 - 10) = 3/18 = 0.167 (16.7% bypass).'
+          }
+        ],
+        formulas: [
+          {
+            name: 'Adiabatic Mixing Equations',
+            latex: '\\dot{m}_{a3} = \\dot{m}_{a1} + \\dot{m}_{a2}, \\qquad \\omega_3 = \\frac{\\dot{m}_{a1}\\omega_1 + \\dot{m}_{a2}\\omega_2}{\\dot{m}_{a3}}, \\qquad h_3 = \\frac{\\dot{m}_{a1}h_1 + \\dot{m}_{a2}h_2}{\\dot{m}_{a3}}',
+            symbols: [
+              { sym: 'ṁ_a1, ṁ_a2', desc: 'Dry air mass flow rates of streams 1 and 2', unit: 'kg_da/s' },
+              { sym: 'ω₃, h₃', desc: 'Mixed air specific humidity and enthalpy', unit: 'kg/kg_da, kJ/kg_da' }
+            ]
+          },
+          {
+            name: 'Cooling Coil Total, Sensible & Latent Heat Loads',
+            latex: '\\dot{Q}_{\\text{total}} = \\dot{m}_a (h_1 - h_2) = \\dot{Q}_s + \\dot{Q}_L, \\qquad \\text{SHF} = \\frac{\\dot{Q}_s}{\\dot{Q}_{\\text{total}}}',
+            symbols: [
+              { sym: 'Q̇_total', desc: 'Total cooling coil capacity', unit: 'kW' },
+              { sym: 'Q̇_s, Q̇_L', desc: 'Sensible and latent cooling rates', unit: 'kW' },
+              { sym: 'SHF', desc: 'Sensible Heat Factor (0 to 1)', unit: 'Dimensionless' }
+            ]
+          },
+          {
+            name: 'Coil Bypass Factor (BPF) & Contact Factor (CF)',
+            latex: '\\text{BPF} = \\frac{T_{\\text{db},2} - T_{\\text{ADP}}}{T_{\\text{db},1} - T_{\\text{ADP}}}, \\qquad \\text{CF} = 1 - \\text{BPF}',
+            symbols: [
+              { sym: 'T_ADP', desc: 'Apparatus Dew Point (effective coil surface temp)', unit: '°C' },
+              { sym: 'BPF', desc: 'Coil Bypass Factor', unit: 'Dimensionless' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Problem 8.1: Adiabatic Mixing of Outdoor & Return Air Streams',
+            statement: 'Outdoor air at 38°C DB and ω₁ = 0.018 kg/kg_da (h₁ = 84.5 kJ/kg_da) with mass flow rate 1.5 kg_da/s is mixed adiabatically with 4.5 kg_da/s of return room air at 24°C DB and ω₂ = 0.009 kg/kg_da (h₂ = 47.0 kJ/kg_da). Find the mixed air dry-bulb temperature T_db3, specific humidity ω₃, and enthalpy h₃.',
+            solution: `1. Total Dry Air Mass Flow Rate:
+   ṁ_a3 = 1.5 + 4.5 = 6.0 kg_da/s
+2. Mixed Specific Humidity (ω₃):
+   ω₃ = (1.5 × 0.018 + 4.5 × 0.009) / 6.0 = (0.027 + 0.0405) / 6.0 = 0.0675 / 6.0 = 0.01125 kg/kg_da
+3. Mixed Specific Enthalpy (h₃):
+   h₃ = (1.5 × 84.5 + 4.5 × 47.0) / 6.0 = (126.75 + 211.5) / 6.0 = 338.25 / 6.0 = 56.38 kJ/kg_da
+4. Mixed Dry-Bulb Temperature (T_db3):
+   T_db3 ≈ (1.5 × 38 + 4.5 × 24) / 6.0 = (57 + 108) / 6.0 = 165 / 6.0 = 27.5°C`
+          },
+          {
+            title: 'Problem 8.2: Cooling & Dehumidifying Coil Load and Bypass Factor',
+            statement: 'Moist air at 28°C DB (h₁ = 58.0 kJ/kg_da, ω₁ = 0.0115 kg/kg_da) enters a cooling coil at ṁ_a = 3.2 kg_da/s and leaves at 14°C DB (h₂ = 36.5 kJ/kg_da, ω₂ = 0.0088 kg/kg_da). If the coil Apparatus Dew Point is T_ADP = 10°C, calculate total cooling capacity Q̇_total, condensate removal rate ṁ_w, and Coil Bypass Factor (BPF).',
+            solution: `1. Total Cooling Coil Capacity:
+   Q̇_total = ṁ_a · (h₁ - h₂) = 3.2 × (58.0 - 36.5) = 3.2 × 21.5 = 68.8 kW (≈ 19.56 Tons of Refrigeration)
+2. Condensate Water Removal Rate:
+   ṁ_w = ṁ_a · (ω₁ - ω₂) = 3.2 × (0.0115 - 0.0088) = 3.2 × 0.0027 = 0.00864 kg/s = 31.1 kg/hr
+3. Coil Bypass Factor (BPF):
+   BPF = (T_db2 - T_ADP) / (T_db1 - T_ADP) = (14 - 10) / (28 - 10) = 4 / 18 = 0.222 (22.2%)`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'During an evaporative cooling (adiabatic saturation) process, which property remains approximately constant?',
+            options: ['Dry-bulb temperature', 'Wet-bulb temperature and specific enthalpy', 'Relative humidity', 'Specific humidity'],
+            correctIndex: 1,
+            explanation: 'Evaporative cooling converts sensible heat into latent heat as water evaporates into the air stream; therefore dry-bulb temperature drops while wet-bulb temperature and enthalpy stay nearly constant.'
+          },
+          {
+            question: 'For dehumidification to occur on a cooling coil, the coil surface temperature (Apparatus Dew Point) must be:',
+            options: ['Higher than the entering air dry-bulb temperature', 'Lower than the entering air dew-point temperature', 'Equal to the outdoor wet-bulb temperature', 'Above 100°C'],
+            correctIndex: 1,
+            explanation: 'Water vapor condenses out of air only when cooled below its dew-point temperature.'
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MODULE 9: VENTILATION & COOLING LOAD CALCULATIONS (File 9)
+      // =========================================================================
+      {
+        id: 'lec-9',
+        badge: 'Module 9',
+        title: 'Ventilation & HVAC Cooling Load Calculations',
+        arTitle: 'التهوية وحسابات أحمال التبريد والتكييف',
+        subtitle: 'Ventilation Air Requirements, OASH/OALH/OATH, External & Internal Loads, Occupancy, Lighting, Appliances, Infiltration, RSH & RLH',
+        slides: [
+          {
+            slideNum: 'Slide 1–4',
+            heading: 'Purposes of Ventilation & Outside Ventilation Air Loads (OASH, OALH, OATH)',
+            content: `• Purposes of Building Ventilation (ASHRAE Standard 62.1):
+  1. Supply oxygen for respiration and dilute metabolic CO₂ and body odors.
+  2. Dilute indoor contaminants (VOCs, dust, smoke, aerosols).
+  3. Maintain positive building pressurization to prevent unconditioned outdoor air infiltration.
+  4. Provide makeup air for kitchen, laboratory, and toilet exhaust systems.
+• Typical Minimum Outdoor Air Ventilation Rates:
+  - Offices: 8.5–10 L/s per person (17–20 CFM/person).
+  - Classrooms / Lecture Halls: 7.5–8 L/s per person (15 CFM/person).
+  - Retail Stores / Malls: 7.5 L/s per person.
+  - Restaurants / Dining: 10 L/s per person; Bars/Smoking lounges: 15–20 L/s per person.
+• Outside Ventilation Air Cooling Loads (Handled directly by the Cooling Coil):
+  - Outdoor Air Sensible Heat (OASH): OASH = 1.21 · V̇_oa · (T_o - T_i) [kW, V̇_oa in m³/s] or 1.08 · CFM_oa · (T_o - T_i) [BTU/hr].
+  - Outdoor Air Latent Heat (OALH): OALH = 3,010 · V̇_oa · (ω_o - ω_i) [kW, V̇_oa in m³/s] or 0.68 · CFM_oa · (ω_o - ω_i) [BTU/hr, with ω in grains/lb].
+  - Outdoor Air Total Heat (OATH): OATH = OASH + OALH = ṁ_oa · (h_o - h_i).`
+          },
+          {
+            slideNum: 'Slide 5–9',
+            heading: 'Classification of HVAC Cooling Loads: External, Internal & Infiltration',
+            content: `• Room Sensible Heat (RSH) + Room Latent Heat (RLH) = Room Total Heat (RTH).
+• Grand Total Heat (GTH / Coil Load) = RTH + OATH + Duct Heat Gain/Leakage + Fan Heat.
+• 1. External Cooling Loads (Through Building Envelope):
+  - Conduction through exterior walls, roofs, and floors: Q̇ = U · A · CLTD (Cooling Load Temperature Difference, accounting for thermal mass lag and solar radiation on opaque surfaces).
+  - Glass Conduction: Q̇_glass,cond = U · A · (T_o - T_i).
+  - Solar Radiation through Glass: Q̇_glass,solar = A · SHGC · IAC · SC · SHGF (or CLF).
+  - Partition conduction from unconditioned adjacent spaces (corridors, mechanical rooms, kitchens).
+• 2. Infiltration Loads:
+  - Uncontrolled leakage of hot/humid outdoor air through cracks around windows, doors, and building openings (calculated via Air Change Method ACH or Crack Method, contributing directly to RSH and RLH).`
+          },
+          {
+            slideNum: 'Slide 10–14',
+            heading: 'Internal Cooling Loads: Occupancy, Lighting, Appliances & Piping',
+            content: `• 3. Internal Heat Gains:
+  A. Occupants (People Load — both Sensible & Latent):
+     - Seated / Very Light Office Work: ~70 W Sensible + 45 W Latent = 115 W/person.
+     - Standing / Light Retail / Classroom: ~75 W Sensible + 55 W Latent = 130 W/person.
+     - Moderate Walking / Laboratory Work: ~85 W Sensible + 115 W Latent = 200 W/person.
+     - Heavy Factory / Dancing / Gym: ~170 W Sensible + 255 W Latent = 425 W/person.
+  B. Lighting Load (Sensible Only):
+     - Q̇_light = W_installed · F_use · F_ballast · CLF_light.
+     - LED lighting typically 8–12 W/m²; fluorescent 15–20 W/m².
+  C. Electric Motors & Office Equipment (Computers, Printers, Servers):
+     - Nameplate wattage × Usage factor × CLF (sensible heat).
+  D. Appliances, Piping, Tanks & Open Water Surfaces:
+     - Unhooded coffee makers, sterilizers, hot food tables add both sensible and latent heat; hooded appliances have reduced sensible gain and zero latent gain into the room.`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'Why Outside Ventilation Load (OATH) Is Separated from Room Load (RTH) (الفرق بين حمل الغرفة وحمل الهواء الخارجي)',
+            body: 'When outdoor ventilation air is brought directly into the Air Handling Unit (AHU) cooling coil before entering the room, its heat and moisture are removed AT THE COIL—so it does NOT warm up the room itself! Therefore, room supply airflow (CFM or m³/s) is sized using only the Room Sensible Heat (RSH), whereas the chiller/coil tonnage must handle RTH + OATH combined.'
+          },
+          {
+            topic: 'Why Heavy Walls Have a Cooling Load Time Lag (CLTD) (تأخر الحمل الحراري بسبب الكتلة الحرارية)',
+            body: 'Peak sunlight hits a west-facing concrete wall at 3:00 PM, but because concrete stores heat (thermal mass), that heat wave may not reach the indoor surface until 7:00 PM! Using CLTD (Cooling Load Temperature Difference) instead of simple instantaneous (T_o - T_i) accurately captures both solar heating on dark roofs/walls and the thermal storage time lag.'
+          }
+        ],
+        formulas: [
+          {
+            name: 'Outside Ventilation Air Sensible, Latent & Total Loads (SI)',
+            latex: '\\text{OASH} = 1.21 \\cdot \\dot{V}_{\\text{oa}} \\cdot (T_o - T_i), \\qquad \\text{OALH} = 3010 \\cdot \\dot{V}_{\\text{oa}} \\cdot (\\omega_o - \\omega_i)',
+            symbols: [
+              { sym: 'V̇_oa', desc: 'Outdoor ventilation volumetric airflow rate', unit: 'm³/s' },
+              { sym: 'OASH', desc: 'Outdoor Air Sensible Heat', unit: 'kW' },
+              { sym: 'OALH', desc: 'Outdoor Air Latent Heat', unit: 'kW' }
+            ]
+          },
+          {
+            name: 'Room Sensible Heat (RSH), Room Latent Heat (RLH) & Grand Total Heat (GTH)',
+            latex: '\\text{RTH} = \\text{RSH} + \\text{RLH}, \\qquad \\text{GTH} = \\text{RTH} + \\text{OASH} + \\text{OALH}',
+            symbols: [
+              { sym: 'RSH', desc: 'Sum of all room sensible heat gains', unit: 'kW' },
+              { sym: 'RLH', desc: 'Sum of all room latent heat gains', unit: 'kW' },
+              { sym: 'GTH', desc: 'Grand Total Heat (total cooling coil load)', unit: 'kW' }
+            ]
+          },
+          {
+            name: 'Supply Air Flow Rate Sized from Room Sensible Heat',
+            latex: '\\dot{V}_{\\text{supply}} = \\frac{\\text{RSH}}{1.21 \\cdot (T_{\\text{room}} - T_{\\text{supply}})}',
+            symbols: [
+              { sym: 'V̇_supply', desc: 'Required supply airflow rate to room', unit: 'm³/s' },
+              { sym: 'T_room - T_supply', desc: 'Supply air temperature differential (typically 8–11 K)', unit: 'K' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Problem 9.1: Ventilation Load (OASH & OALH) for a Lecture Hall',
+            statement: 'A university lecture hall holds 80 students, requiring 7.5 L/s per person of outdoor ventilation air. Outdoor design conditions are T_o = 40°C, ω_o = 0.016 kg/kg_da, and indoor design conditions are T_i = 24°C, ω_i = 0.0095 kg/kg_da. Calculate OASH, OALH, and OATH in kW.',
+            solution: `1. Total Outdoor Ventilation Airflow Rate (V̇_oa):
+   V̇_oa = 80 persons × 7.5 L/s = 600 L/s = 0.60 m³/s
+2. Outdoor Air Sensible Heat (OASH):
+   OASH = 1.21 · V̇_oa · (T_o - T_i) = 1.21 × 0.60 × (40 - 24) = 11.62 kW
+3. Outdoor Air Latent Heat (OALH):
+   OALH = 3,010 · V̇_oa · (ω_o - ω_i) = 3,010 × 0.60 × (0.016 - 0.0095) = 11.74 kW
+4. Outdoor Air Total Heat (OATH):
+   OATH = OASH + OALH = 11.62 + 11.74 = 23.36 kW`
+          },
+          {
+            title: 'Problem 9.2: Occupant & Lighting Internal Heat Gains',
+            statement: 'An open-plan office of area 150 m² has 25 employees doing seated office work (70 W sensible, 45 W latent per person) and LED lighting at 10 W/m² (CLF = 1.0). Calculate the contribution of occupants and lighting to RSH and RLH.',
+            solution: `1. Occupant Sensible Heat:
+   Q̇_occ,s = 25 × 70 W = 1,750 W = 1.75 kW
+2. Occupant Latent Heat:
+   Q̇_occ,L = 25 × 45 W = 1,125 W = 1.125 kW
+3. Lighting Sensible Heat (no latent component):
+   Q̇_light,s = 150 m² × 10 W/m² × 1.0 = 1,500 W = 1.50 kW
+4. Combined Internal Contribution:
+   ΔRSH = 1.75 + 1.50 = 3.25 kW
+   ΔRLH = 1.125 kW`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'Which of the following internal heat sources adds ONLY Sensible Heat and ZERO Latent Heat to a conditioned room?',
+            options: ['People exercising', 'Electric LED lighting fixtures', 'Unhooded boiling water urns', 'Humid outdoor air infiltration'],
+            correctIndex: 1,
+            explanation: 'Electric lighting emits purely sensible heat (radiation + convection) without releasing any water vapor.'
+          },
+          {
+            question: 'What is the primary engineering purpose of maintaining slight positive air pressure inside a conditioned building via mechanical ventilation?',
+            options: ['To prevent unconditioned hot/humid outdoor air from infiltrating through cracks and doors', 'To make doors harder to open', 'To increase carbon dioxide concentration', 'To eliminate the need for insulation'],
+            correctIndex: 0,
+            explanation: 'Positive building pressurization ensures air leaks outward rather than hot, dusty, humid air infiltrating inward.'
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MODULE 10: COOLING LOAD ESTIMATE & HEAT BALANCE METHOD (File 10)
+      // =========================================================================
+      {
+        id: 'lec-10',
+        badge: 'Module 10',
+        title: 'Cooling Load Estimate & Heat Balance (HB) Method',
+        arTitle: 'تقدير أحمال التبريد وطريقة الاتزان الحراري (HB)',
+        subtitle: 'Complete Office Cooling Load Worked Example, ASHRAE Heat Balance (HB) Method 4 Coupled Processes, and Homework Assignments 1 & 2',
+        slides: [
+          {
+            slideNum: 'Slide 1–5',
+            heading: 'Complete Office Cooling Load Estimate Worksheet & Procedure',
+            content: `• Step-by-Step Cooling Load Estimate Procedure:
+  1. Define Design Conditions: Outdoor summer design DB/WB (e.g., 42°C DB / 24°C WB), Indoor comfort conditions (24°C DB / 50% RH).
+  2. Calculate Building Envelope Areas & U-Factors: Exterior walls, roof, windows (glass area + U + SHGC), interior partitions.
+  3. Compute External Sensible Gains:
+     - Roof & Walls: Q̇ = U · A · CLTD_corrected.
+     - Windows Solar Gain: Q̇_solar = A · SHGC · SHGF_max · CLF.
+     - Windows Conduction: Q̇_cond = U · A · (T_o - T_i).
+  4. Compute Infiltration Gains (Sensible & Latent): Based on ACH and room volume V.
+  5. Compute Internal Gains: People (Sensible + Latent), Lighting (Sensible), Equipment/Computers (Sensible).
+  6. Sum RSH and RLH → Compute RTH = RSH + RLH and Effective Sensible Heat Factor (ESHF).
+  7. Add Outside Ventilation Air Loads (OASH + OALH) + Supply Fan/Duct Gain + Safety Factor (5%–10%) → Grand Total Heat (GTH) in kW and Tons of Refrigeration (1 TR = 3.517 kW).`
+          },
+          {
+            slideNum: 'Slide 6–11',
+            heading: 'ASHRAE Heat Balance (HB) Method — The Four Coupled Physical Processes',
+            content: `• Overview of the Heat Balance (HB) Method:
+  - The most fundamental, physics-based cooling load calculation method (used in modern building simulation engines like EnergyPlus).
+  - Solves hourly energy balances for all room surfaces and room air simultaneously without relying on empirical CLTD/CLF tables.
+• Four Coupled Heat Transfer Processes in the HB Method:
+  1. Outside-Face Heat Balance:
+     q''_αsol + q''_LWR + q''_conv,o - q''_ko = 0
+     (Absorbed direct + diffuse solar radiation + net long-wave radiation exchange with sky/ground + outdoor convection = conductive heat flux entering the outer wall surface).
+  2. Wall Conduction Process:
+     Transient 1D heat conduction through multi-layer wall/roof assemblies (solved using Conduction Transfer Functions CTF or finite-difference methods) linking outside surface flux q''_ko to inside surface flux q''_ki.
+  3. Inside-Face Heat Balance:
+     q''_ki + q''_LWR,int + q''_SW + q''_LWR,sol - q''_conv,i = 0
+     (Conductive flux arriving from wall + long-wave radiation exchange among interior surfaces + short-wave radiation from lights + transmitted solar radiation = convective flux transferred to room air).
+  4. Room-Air Heat Balance:
+     Σ Q̇_conv,surfaces + Q̇_conv,internal + Q̇_infiltration + Q̇_system = 0
+     (Sum of convective heat transfer from all interior walls/windows/floor/ceiling + convective portion of internal gains + infiltration air heat = cooling/heating rate extracted by the HVAC system to maintain room air temperature!).`
+          },
+          {
+            slideNum: 'Slide 12–15',
+            heading: 'Homework 1 & Homework 2 Guidelines & Sample Verification Checks',
+            content: `• Homework 1: Comprehensive Office Cooling Load Calculation
+  - Given office geometry, wall/roof layers, double-glazed windows, 15 occupants, lighting, computers, and ventilation rate.
+  - Required Deliverables: RSH, RLH, RTH, OASH, OALH, Grand Total Cooling Load (in kW and TR), and required supply airflow rate (m³/s and CFM).
+  - Sample Verification Check: Typical modern insulated office cooling load density falls within 100–160 W/m² (roughly 1 TR per 22–35 m²).
+• Homework 2: Heat Balance (HB) Surface & Room Air Formulation
+  - Formulate the 4 heat balance equations for a single-zone test room with a south-facing window and verify conservation of energy across the envelope and room air node.`
+          }
+        ],
+        explanations: [
+          {
+            topic: 'Radiant vs. Convective Split in the Heat Balance (HB) Method (الفرق بين الحمل الإشعاعي والحمل بالحمل)',
+            body: 'A crucial insight of the ASHRAE Heat Balance method is that heat enters a room in two ways: (1) Convective heat (from warm air or warm wall surfaces) immediately warms the room air and becomes an instantaneous cooling load; (2) Radiant heat (sunlight through windows or infrared radiation from lamps and people) does NOT warm the air directly—it first warms the floor, furniture, and walls, which then release that heat to the air slowly via convection!'
+          },
+          {
+            topic: 'Converting Grand Total Heat (kW) to Tons of Refrigeration (TR) (التحويل إلى طن تبريد)',
+            body: 'In HVAC engineering practice across Egypt and worldwide, chiller and air-conditioner capacities are specified in Tons of Refrigeration (TR). Remember the exact conversion: 1 TR = 3.517 kW = 12,000 BTU/hr. So a 35.17 kW Grand Total Heat load requires a 10 TR air-conditioning unit.'
+          }
+        ],
+        formulas: [
+          {
+            name: 'Heat Balance Process 1: Outside-Face Energy Balance',
+            latex: 'q^{\\prime\\prime}_{\\alpha\\text{sol}} + q^{\\prime\\prime}_{\\text{LWR},o} + q^{\\prime\\prime}_{\\text{conv},o} - q^{\\prime\\prime}_{ko} = 0',
+            symbols: [
+              { sym: 'q\'\'_αsol', desc: 'Absorbed solar radiation heat flux', unit: 'W/m²' },
+              { sym: 'q\'\'_LWR,o', desc: 'Net outdoor long-wave radiant flux', unit: 'W/m²' },
+              { sym: 'q\'\'_conv,o', desc: 'Outdoor convective heat flux', unit: 'W/m²' },
+              { sym: 'q\'\'_ko', desc: 'Conductive heat flux into exterior wall surface', unit: 'W/m²' }
+            ]
+          },
+          {
+            name: 'Heat Balance Process 3 & 4: Inside-Face & Room-Air Balances',
+            latex: '\\sum_{i=1}^{N} h_i A_i (T_{s,i} - T_{\\text{air}}) + \\dot{Q}_{\\text{conv,int}} + \\dot{Q}_{\\text{inf}} + \\dot{Q}_{\\text{HVAC}} = 0',
+            symbols: [
+              { sym: 'T_s,i', desc: 'Interior surface temperature of surface i', unit: '°C' },
+              { sym: 'T_air', desc: 'Well-mixed room air temperature', unit: '°C' },
+              { sym: 'Q̇_HVAC', desc: 'Sensible cooling rate provided by HVAC system', unit: 'W' }
+            ]
+          },
+          {
+            name: 'Tons of Refrigeration (TR) Conversion',
+            latex: '\\text{Capacity (TR)} = \\frac{\\text{GTH (kW)}}{3.517} = \\frac{\\text{GTH (BTU/hr)}}{12,000}',
+            symbols: [
+              { sym: 'TR', desc: 'Tons of Refrigeration', unit: 'TR' },
+              { sym: 'GTH', desc: 'Grand Total Cooling Load', unit: 'kW or BTU/hr' }
+            ]
+          }
+        ],
+        problems: [
+          {
+            title: 'Problem 10.1: Complete Office Cooling Load Summary & Chiller Sizing',
+            statement: 'An engineering office has the following calculated loads: Exterior Walls & Roof = 4.2 kW (sensible), Windows Solar + Conduction = 5.8 kW (sensible), Occupants = 2.1 kW (sensible) + 1.35 kW (latent), Lighting & Computers = 3.4 kW (sensible), Infiltration = 0.6 kW (sensible) + 0.45 kW (latent), and Outside Ventilation Air = 2.8 kW (OASH) + 2.2 kW (OALH). Calculate RSH, RLH, RTH, OATH, Grand Total Heat (GTH) in kW and Tons of Refrigeration (TR), and required supply airflow rate for ΔT_supply = 10 K.',
+            solution: `1. Room Sensible Heat (RSH):
+   RSH = 4.2 + 5.8 + 2.1 + 3.4 + 0.6 = 16.10 kW
+2. Room Latent Heat (RLH):
+   RLH = 1.35 + 0.45 = 1.80 kW
+3. Room Total Heat (RTH):
+   RTH = RSH + RLH = 16.10 + 1.80 = 17.90 kW
+4. Outside Ventilation Air Total Heat (OATH):
+   OATH = OASH + OALH = 2.80 + 2.20 = 5.00 kW
+5. Grand Total Heat (GTH):
+   GTH = RTH + OATH = 17.90 + 5.00 = 22.90 kW
+6. Chiller / Unit Capacity in Tons of Refrigeration (TR):
+   Capacity = 22.90 / 3.517 = 6.51 TR (select a standard 7.0 TR or 7.5 TR unit)
+7. Required Supply Air Volumetric Flow Rate:
+   V̇_supply = RSH / (1.21 · ΔT_supply) = 16.10 / (1.21 × 10) = 1.33 m³/s (≈ 2,818 CFM)`
+          },
+          {
+            title: 'Problem 10.2: Heat Balance (HB) Room-Air Convective Load Check',
+            statement: 'In a test room maintained at T_air = 24°C, the interior walls and ceiling (total area 85 m², h_i = 3.1 W/m²·K) have an average surface temperature of 26.5°C, and the floor (area 25 m², h_i = 2.5 W/m²·K) is at 25.0°C. Internal convective gains from lights and equipment are 650 W. Calculate the total convective sensible cooling rate Q̇_HVAC required at the room-air node.',
+            solution: `1. Room-Air Heat Balance Equation:
+   Q̇_HVAC = Σ h_i · A_i · (T_s,i - T_air) + Q̇_conv,int
+2. Convective heat from walls & ceiling:
+   Q̇_walls = 3.1 × 85 × (26.5 - 24.0) = 658.75 W
+3. Convective heat from floor:
+   Q̇_floor = 2.5 × 25 × (25.0 - 24.0) = 62.50 W
+4. Total Sensible Cooling Load at Room-Air Node:
+   Q̇_HVAC = 658.75 + 62.50 + 650 = 1,371.25 W = 1.37 kW`
+          }
+        ],
+        mcqs: [
+          {
+            question: 'How many coupled heat transfer processes form the core of the ASHRAE Heat Balance (HB) cooling load method?',
+            options: ['Two processes', 'Three processes', 'Four processes (Outside-face, Wall conduction, Inside-face, Room-air balance)', 'Six processes'],
+            correctIndex: 2,
+            explanation: 'The ASHRAE Heat Balance method solves four coupled energy balance processes: (1) Outside-face balance, (2) Transient wall conduction, (3) Inside-face balance, and (4) Room-air balance.'
+          },
+          {
+            question: 'One Ton of Refrigeration (1 TR) is equivalent to how many kilowatts (kW) and BTU/hr?',
+            options: ['1.0 kW and 3,412 BTU/hr', '3.517 kW and 12,000 BTU/hr', '4.186 kW and 10,000 BTU/hr', '12.0 kW and 3,517 BTU/hr'],
+            correctIndex: 1,
+            explanation: '1 Ton of Refrigeration (the heat required to melt 1 short ton of ice in 24 hours) equals 12,000 BTU/hr = 3.517 kW.'
+          },
+          {
+            question: 'In the Heat Balance method, radiant heat entering through a window from the sun becomes a cooling load on the room air ONLY after:',
+            options: ['It strikes interior surfaces (floor/walls/furniture), warms them, and transfers to room air by convection', 'It exits through the roof', 'It turns into latent heat', 'It is absorbed by nitrogen gas'],
+            correctIndex: 0,
+            explanation: 'Air is transparent to solar radiation; solar rays first heat interior solid surfaces, which subsequently transfer heat to the room air via convection.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE MANAGEMENT
+    // =========================================================================
+    let courseData = [];
+    let currentSection = 'lectures'; // 'lectures' | 'explanations' | 'formulas' | 'quizzes'
+    let currentLectureIndex = 0;
+    let currentQuizSubTab = 'problems'; // 'problems' | 'mcq'
+    let isAdmin = false;
+    let mcqUserAnswers = {}; // { 'lec-1_0': selectedOptionIndex }
+
+    function loadCourseData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            courseData = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Error loading course data from localStorage:', e);
+      }
+      courseData = JSON.parse(JSON.stringify(DEFAULT_COURSE_DATA));
+      saveCourseData();
+    }
+
+    function saveCourseData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(courseData));
+      } catch (e) {
+        console.error('Error saving course data:', e);
+      }
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION HELPER (Replaces alert)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-400',
+        error: 'bg-rose-600 text-white border-rose-400',
+        info: 'bg-slate-900 text-amber-300 border-amber-500/40'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation',
+        info: 'fa-circle-info'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl border text-xs font-semibold fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // NAVIGATION & RENDERING ENGINE
+    // =========================================================================
+    function switchMainSection(sectionName) {
+      currentSection = sectionName;
+
+      // Update main nav tab styles
+      const tabs = ['lectures', 'explanations', 'formulas', 'quizzes'];
+      const labels = {
+        lectures: '1. Lectures (قسم المحاضرات)',
+        explanations: '2. Detailed Explanations (قسم الشرح المفصل)',
+        formulas: '3. Formulas & Symbols (قسم القوانين والرموز)',
+        quizzes: '4. Quizzes & Problems (قسم الكوزات والمسائل)'
+      };
+
+      tabs.forEach(tab => {
+        const btn = document.getElementById(`nav-${tab}`);
+        const sec = document.getElementById(`section-${tab}`);
+        if (tab === sectionName) {
+          btn.className = 'main-tab-btn flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-amber-500 text-slate-950 shadow-lg';
+          sec.classList.remove('hidden');
+        } else {
+          btn.className = 'main-tab-btn flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-200 hover:bg-slate-700/90 border border-slate-700';
+          sec.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('active-section-badge').textContent = labels[sectionName];
+      renderCurrentView();
+    }
+
+    function selectLecture(index) {
+      if (index < 0 || index >= courseData.length) return;
+      currentLectureIndex = index;
+      document.getElementById('lecture-search-input').value = '';
+      renderLectureSelector();
+      renderCurrentView();
+    }
+
+    function navigateLecture(delta) {
+      const target = currentLectureIndex + delta;
+      if (target >= 0 && target < courseData.length) {
+        selectLecture(target);
+      }
+    }
+
+    function renderLectureSelector() {
+      const grid = document.getElementById('lecture-selector-grid');
+      document.getElementById('header-module-count').textContent = courseData.length;
+      grid.innerHTML = '';
+
+      courseData.forEach((lec, idx) => {
+        const isSelected = idx === currentLectureIndex;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectLecture(idx);
+        btn.className = isSelected
+          ? 'text-left p-3 rounded-xl bg-slate-900 text-white border-2 border-amber-500 shadow-md transition-all flex flex-col justify-between'
+          : 'text-left p-3 rounded-xl bg-slate-50 hover:bg-amber-50/70 text-slate-800 border border-slate-200 hover:border-amber-300 transition-all flex flex-col justify-between';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${isSelected ? 'bg-amber-500 text-slate-950' : 'bg-slate-200 text-slate-700'}">
+              ${escapeHtml(lec.badge)}
+            </span>
+            ${isSelected ? '<i class="fa-solid fa-circle-check text-amber-400 text-xs"></i>' : ''}
+          </div>
+          <div class="font-bold text-xs line-clamp-2 leading-snug">${escapeHtml(lec.title)}</div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCurrentView() {
+      if (courseData.length === 0) return;
+      if (currentLectureIndex >= courseData.length) currentLectureIndex = courseData.length - 1;
+
+      const lec = courseData[currentLectureIndex];
+
+      // Update active module banner
+      document.getElementById('module-badge').textContent = lec.badge;
+      document.getElementById('module-title').textContent = lec.title;
+      document.getElementById('module-ar-title').textContent = lec.arTitle || '';
+      document.getElementById('module-subtitle').textContent = lec.subtitle || '';
+      document.getElementById('prev-lec-btn').disabled = currentLectureIndex === 0;
+      document.getElementById('next-lec-btn').disabled = currentLectureIndex === courseData.length - 1;
+
+      if (currentSection === 'lectures') renderLecturesSection(lec);
+      else if (currentSection === 'explanations') renderExplanationsSection(lec);
+      else if (currentSection === 'formulas') renderFormulasSection(lec);
+      else if (currentSection === 'quizzes') renderQuizzesSection(lec);
+
+      // Trigger KaTeX math rendering
+      renderMath();
+    }
+
+    // -------------------------------------------------------------------------
+    // SECTION 1: RENDER VERBATIM LECTURES SLIDES
+    // -------------------------------------------------------------------------
+    function renderLecturesSection(lec) {
+      const container = document.getElementById('lecture-slides-container');
+      const query = document.getElementById('lecture-search-input').value.trim().toLowerCase();
+      const slides = lec.slides || [];
+
+      const filtered = query
+        ? slides.filter(s => s.heading.toLowerCase().includes(query) || s.content.toLowerCase().includes(query) || s.slideNum.toLowerCase().includes(query))
+        : slides;
+
+      document.getElementById('slide-count-label').textContent = `${filtered.length} of ${slides.length} Slide Blocks`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">No lecture slides match your search filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((slide, i) => `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hover:border-amber-400/70 transition">
+          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 font-mono font-bold text-xs">${escapeHtml(slide.slideNum || `Part ${i+1}`)}</span>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(slide.heading)}</h3>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-400">MEC (451) Verbatim Notes</span>
+          </div>
+          <div class="p-5 sm:p-6 text-slate-700 text-xs sm:text-sm leading-relaxed whitespace-pre-line font-normal">${formatRichText(slide.content)}</div>
+        </article>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // SECTION 2: RENDER DETAILED EXPLANATIONS
+    // -------------------------------------------------------------------------
+    function renderExplanationsSection(lec) {
+      const container = document.getElementById('explanations-container');
+      const items = lec.explanations || [];
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">No detailed explanations added for this module yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map((item, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-base shrink-0 mt-0.5">
+              ${idx + 1}
+            </div>
+            <div class="flex-1">
+              <h3 class="font-extrabold text-slate-900 text-base sm:text-lg mb-2.5">${escapeHtml(item.topic)}</h3>
+              <div class="text-slate-700 text-xs sm:text-sm leading-relaxed whitespace-pre-line bg-slate-50/80 p-4 rounded-xl border border-slate-100">${formatRichText(item.body)}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // SECTION 3: RENDER FORMULAS & SYMBOLS
+    // -------------------------------------------------------------------------
+    function renderFormulasSection(lec) {
+      const container = document.getElementById('formulas-container');
+      const formulas = lec.formulas || [];
+
+      if (formulas.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">No formulas defined for this module yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = formulas.map((f, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base text-amber-400 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-amber-500/20 text-amber-300 text-xs flex items-center justify-center font-mono">${idx + 1}</span>
+              ${escapeHtml(f.name)}
+            </h3>
+            <span class="text-[11px] text-slate-400 font-mono">Governing Equation</span>
+          </div>
+
+          <!-- Mathematical Formula Box -->
+          <div class="p-5 bg-gradient-to-r from-slate-50 to-sky-50/50 border-b border-slate-200 text-center">
+            <div class="text-base sm:text-lg font-semibold text-slate-900 overflow-x-auto py-2">
+              $$${f.latex}$$
+            </div>
+          </div>
+
+          <!-- Symbol Legend Table -->
+          <div class="p-4 sm:p-5 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b-2 border-slate-200 text-slate-500 uppercase text-[11px]">
+                  <th class="py-2 px-3">Symbol</th>
+                  <th class="py-2 px-3">Physical Meaning</th>
+                  <th class="py-2 px-3">Standard Unit</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${(f.symbols || []).map(s => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-mono font-bold text-blue-700 whitespace-nowrap">${escapeHtml(s.sym)}</td>
+                    <td class="py-2.5 px-3 text-slate-700">${escapeHtml(s.desc)}</td>
+                    <td class="py-2.5 px-3 font-mono text-slate-600 whitespace-nowrap">${escapeHtml(s.unit)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // SECTION 4: RENDER QUIZZES & SOLVED PROBLEMS
+    // -------------------------------------------------------------------------
+    function switchQuizSubTab(tab) {
+      currentQuizSubTab = tab;
+      const probBtn = document.getElementById('subtab-problems');
+      const mcqBtn = document.getElementById('subtab-mcq');
+      const probView = document.getElementById('quiz-problems-view');
+      const mcqView = document.getElementById('quiz-mcq-view');
+      const scoreBar = document.getElementById('mcq-score-bar');
+
+      if (tab === 'problems') {
+        probBtn.className = 'px-4 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-900 text-white shadow transition';
+        mcqBtn.className = 'px-4 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        probView.classList.remove('hidden');
+        mcqView.classList.add('hidden');
+        scoreBar.classList.add('hidden');
+      } else {
+        mcqBtn.className = 'px-4 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-900 text-white shadow transition';
+        probBtn.className = 'px-4 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        mcqView.classList.remove('hidden');
+        probView.classList.add('hidden');
+        scoreBar.classList.remove('hidden');
+      }
+    }
+
+    function renderQuizzesSection(lec) {
+      const problems = lec.problems || [];
+      const mcqs = lec.mcqs || [];
+
+      document.getElementById('problem-count-badge').textContent = problems.length;
+      document.getElementById('mcq-count-badge').textContent = mcqs.length;
+
+      // 1. Render Solved Problems
+      const probContainer = document.getElementById('quiz-problems-view');
+      if (problems.length === 0) {
+        probContainer.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">No solved problems added for this module yet.</div>`;
+      } else {
+        probContainer.innerHTML = problems.map((p, idx) => `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-xs border border-blue-200">Practice Problem ${idx + 1}</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base sm:text-lg mb-2">${escapeHtml(p.title)}</h3>
+              <p class="text-slate-700 text-xs sm:text-sm leading-relaxed mb-4">${escapeHtml(p.statement)}</p>
+
+              <button onclick="toggleProblemSolution('sol-${lec.id}-${idx}', this)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-sm transition">
+                <i class="fa-solid fa-eye"></i>
+                <span>Show Step-by-Step Solution / إظهار الحل</span>
+              </button>
+
+              <div id="sol-${lec.id}-${idx}" class="hidden mt-4 p-4 sm:p-5 rounded-xl bg-slate-900 text-slate-100 border-l-4 border-emerald-400 text-xs sm:text-sm font-mono leading-relaxed whitespace-pre-line fade-in">
+                <div class="text-emerald-400 font-sans font-extrabold text-xs uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-check-double mr-1"></i> Step-by-Step Engineering Solution:
+                </div>${escapeHtml(p.solution)}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 2. Render Interactive MCQs
+      const mcqContainer = document.getElementById('quiz-mcq-view');
+      let correctCount = 0;
+      mcqs.forEach((q, idx) => {
+        const key = `${lec.id}_${idx}`;
+        if (mcqUserAnswers[key] !== undefined && mcqUserAnswers[key] === q.correctIndex) {
+          correctCount++;
+        }
+      });
+      document.getElementById('mcq-score-text').textContent = `${correctCount} / ${mcqs.length}`;
+
+      if (mcqs.length === 0) {
+        mcqContainer.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">No multiple choice questions added for this module yet.</div>`;
+      } else {
+        mcqContainer.innerHTML = mcqs.map((q, qIdx) => {
+          const key = `${lec.id}_${qIdx}`;
+          const userChoice = mcqUserAnswers[key];
+          const isAnswered = userChoice !== undefined;
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 font-bold text-xs">Question ${qIdx + 1} of ${mcqs.length}</span>
+                ${isAnswered
+                  ? (userChoice === q.correctIndex
+                    ? '<span class="text-xs font-extrabold text-emerald-600 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Correct!</span>'
+                    : '<span class="text-xs font-extrabold text-rose-600 flex items-center gap-1"><i class="fa-solid fa-circle-xmark"></i> Incorrect</span>')
+                  : '<span class="text-xs text-slate-400">Select an answer</span>'}
+              </div>
+
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-4 leading-snug">${escapeHtml(q.question)}</h3>
+
+              <div class="space-y-2.5">
+                ${q.options.map((opt, oIdx) => {
+                  let btnClass = 'w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm font-medium transition-all flex items-center justify-between gap-3 ';
+                  let iconHtml = '';
+
+                  if (!isAnswered) {
+                    btnClass += 'border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 text-slate-800 cursor-pointer';
+                  } else if (oIdx === q.correctIndex) {
+                    // Always highlight correct option in GREEN once answered
+                    btnClass += 'border-emerald-600 bg-emerald-50 text-emerald-950 font-bold shadow-sm';
+                    iconHtml = '<i class="fa-solid fa-circle-check text-emerald-600 text-base shrink-0"></i>';
+                  } else if (oIdx === userChoice && userChoice !== q.correctIndex) {
+                    // Highlight chosen wrong option in RED
+                    btnClass += 'border-rose-600 bg-rose-50 text-rose-950 font-bold';
+                    iconHtml = '<i class="fa-solid fa-circle-xmark text-rose-600 text-base shrink-0"></i>';
+                  } else {
+                    btnClass += 'border-slate-100 bg-slate-50/60 text-slate-400 opacity-75';
+                  }
+
+                  const letter = String.fromCharCode(65 + oIdx);
+                  return `
+                    <button type="button" ${isAnswered ? 'disabled' : ''} onclick="answerMcq('${lec.id}', ${qIdx}, ${oIdx})" class="${btnClass}">
+                      <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-xs shrink-0 ${
+                          isAnswered && oIdx === q.correctIndex ? 'bg-emerald-600 text-white' :
+                          isAnswered && oIdx === userChoice ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700'
+                        }">${letter}</span>
+                        <span>${escapeHtml(opt)}</span>
+                      </div>
+                      ${iconHtml}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${isAnswered ? `
+                <div class="mt-4 p-4 rounded-xl bg-emerald-950 text-emerald-50 border border-emerald-700 text-xs sm:text-sm leading-relaxed fade-in">
+                  <div class="font-extrabold text-emerald-300 text-xs uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-lightbulb mr-1"></i> Justification / سبب اختيار الإجابة الصحيحة:
+                  </div>
+                  ${escapeHtml(q.explanation)}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleProblemSolution(elementId, btn) {
+      const box = document.getElementById(elementId);
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        box.classList.remove('hidden');
+        btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i><span>Hide Solution / إخفاء الحل</span>`;
+        btn.classList.replace('bg-amber-500', 'bg-slate-200');
+      } else {
+        box.classList.add('hidden');
+        btn.innerHTML = `<i class="fa-solid fa-eye"></i><span>Show Step-by-Step Solution / إظهار الحل</span>`;
+        btn.classList.replace('bg-slate-200', 'bg-amber-500');
+      }
+    }
+
+    function answerMcq(lecId, qIdx, optIdx) {
+      const key = `${lecId}_${qIdx}`;
+      if (mcqUserAnswers[key] !== undefined) return;
+      mcqUserAnswers[key] = optIdx;
+      renderQuizzesSection(courseData[currentLectureIndex]);
+    }
+
+    function resetCurrentQuiz() {
+      const lec = courseData[currentLectureIndex];
+      (lec.mcqs || []).forEach((_, idx) => {
+        delete mcqUserAnswers[`${lec.id}_${idx}`];
+      });
+      renderQuizzesSection(lec);
+      showToast('Quiz reset! You can retake all questions now.', 'info');
+    }
+
+    // =========================================================================
+    // ADMIN AUTHENTICATION & FULL CRUD MANAGEMENT
+    // =========================================================================
+    function openAdminModal() {
+      if (isAdmin) {
+        document.getElementById('admin-panel-bar').scrollIntoView({ behavior: 'smooth' });
+        showToast('Admin Mode is already active.', 'info');
+        return;
+      }
+      document.getElementById('admin-password-input').value = '';
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('admin-password-input').value;
+      if (pass === 'admin123') {
+        isAdmin = true;
+        closeModal('admin-login-modal');
+        document.getElementById('admin-panel-bar').classList.remove('hidden');
+        document.getElementById('admin-btn-label').textContent = 'Admin Active';
+        showToast('Welcome Dr. Islam! Admin Mode unlocked.', 'success');
+      } else {
+        showToast('Incorrect password. Default password is admin123.', 'error');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById('admin-panel-bar').classList.add('hidden');
+      document.getElementById('admin-btn-label').textContent = 'Admin Mode';
+      showToast('Exited Admin Mode.', 'info');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Open Editor for a Brand New Lecture
+    function openAddLectureModal() {
+      document.getElementById('editor-modal-title').textContent = 'Add New Lecture Module (All 4 Sections)';
+      document.getElementById('edit-lecture-id').value = '';
+      document.getElementById('edit-badge').value = `Module ${courseData.length + 1}`;
+      document.getElementById('edit-title').value = '';
+      document.getElementById('edit-ar-title').value = '';
+      document.getElementById('edit-subtitle').value = '';
+
+      document.getElementById('editor-slides-list').innerHTML = '';
+      document.getElementById('editor-explanations-list').innerHTML = '';
+      document.getElementById('editor-formulas-list').innerHTML = '';
+      document.getElementById('editor-problems-list').innerHTML = '';
+      document.getElementById('editor-mcqs-list').innerHTML = '';
+
+      addEditorSlideRow({ slideNum: 'Slide 1', heading: '', content: '' });
+      addEditorExplanationRow({ topic: '', body: '' });
+      addEditorFormulaRow({ name: '', latex: '', symbols: [{ sym: '', desc: '', unit: '' }] });
+      addEditorProblemRow({ title: '', statement: '', solution: '' });
+      addEditorMcqRow({ question: '', options: ['', '', '', ''], correctIndex: 0, explanation: '' });
+
+      document.getElementById('lecture-editor-modal').classList.remove('hidden');
+    }
+
+    // Open Editor Pre-filled with Current Selected Lecture
+    function openEditCurrentLectureModal() {
+      const lec = courseData[currentLectureIndex];
+      document.getElementById('editor-modal-title').textContent = `Edit ${lec.badge}: ${lec.title}`;
+      document.getElementById('edit-lecture-id').value = lec.id;
+      document.getElementById('edit-badge').value = lec.badge;
+      document.getElementById('edit-title').value = lec.title;
+      document.getElementById('edit-ar-title').value = lec.arTitle || '';
+      document.getElementById('edit-subtitle').value = lec.subtitle || '';
+
+      const sList = document.getElementById('editor-slides-list');
+      const eList = document.getElementById('editor-explanations-list');
+      const fList = document.getElementById('editor-formulas-list');
+      const pList = document.getElementById('editor-problems-list');
+      const mList = document.getElementById('editor-mcqs-list');
+
+      sList.innerHTML = '';
+      eList.innerHTML = '';
+      fList.innerHTML = '';
+      pList.innerHTML = '';
+      mList.innerHTML = '';
+
+      (lec.slides || []).forEach(s => addEditorSlideRow(s));
+      (lec.explanations || []).forEach(ex => addEditorExplanationRow(ex));
+      (lec.formulas || []).forEach(f => addEditorFormulaRow(f));
+      (lec.problems || []).forEach(p => addEditorProblemRow(p));
+      (lec.mcqs || []).forEach(m => addEditorMcqRow(m));
+
+      document.getElementById('lecture-editor-modal').classList.remove('hidden');
+    }
+
+    // Dynamic Row Builders inside Lecture Editor Modal
+    function addEditorSlideRow(data = { slideNum: 'Slide', heading: '', content: '' }) {
+      const div = document.createElement('div');
+      div.className = 'editor-slide-row bg-white p-3 rounded-xl border border-slate-300 space-y-2 relative';
+      div.innerHTML = `
+        <div class="flex gap-2">
+          <input type="text" class="slide-num w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" placeholder="Slide 1–3" value="${escapeAttr(data.slideNum)}" />
+          <input type="text" class="slide-heading flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" placeholder="Slide Heading" value="${escapeAttr(data.heading)}" />
+          <button type="button" onclick="this.closest('.editor-slide-row').remove()" class="text-rose-600 hover:bg-rose-50 px-2 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <textarea rows="3" class="slide-content w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" placeholder="Verbatim lecture bullet points and text...">${escapeHtml(data.content)}</textarea>
+      `;
+      document.getElementById('editor-slides-list').appendChild(div);
+    }
+
+    function addEditorExplanationRow(data = { topic: '', body: '' }) {
+      const div = document.createElement('div');
+      div.className = 'editor-exp-row bg-white p-3 rounded-xl border border-slate-300 space-y-2';
+      div.innerHTML = `
+        <div class="flex gap-2">
+          <input type="text" class="exp-topic flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" placeholder="Concept / Topic Title" value="${escapeAttr(data.topic)}" />
+          <button type="button" onclick="this.closest('.editor-exp-row').remove()" class="text-rose-600 hover:bg-rose-50 px-2 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <textarea rows="3" class="exp-body w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" placeholder="Detailed intuitive engineering explanation...">${escapeHtml(data.body)}</textarea>
+      `;
+      document.getElementById('editor-explanations-list').appendChild(div);
+    }
+
+    function addEditorFormulaRow(data = { name: '', latex: '', symbols: [] }) {
+      const symText = (data.symbols || []).map(s => `${s.sym} | ${s.desc} | ${s.unit}`).join('\n');
+      const div = document.createElement('div');
+      div.className = 'editor-formula-row bg-white p-3 rounded-xl border border-slate-300 space-y-2';
+      div.innerHTML = `
+        <div class="flex gap-2">
+          <input type="text" class="form-name flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" placeholder="Formula Name (e.g., Fourier Conduction Law)" value="${escapeAttr(data.name)}" />
+          <button type="button" onclick="this.closest('.editor-formula-row').remove()" class="text-rose-600 hover:bg-rose-50 px-2 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <input type="text" class="form-latex w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" placeholder="LaTeX Equation (e.g., Q = m \\cdot C \\cdot \\Delta T)" value="${escapeAttr(data.latex)}" />
+        <textarea rows="2" class="form-symbols w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" placeholder="One symbol per line: Symbol | Description | Unit">${escapeHtml(symText)}</textarea>
+      `;
+      document.getElementById('editor-formulas-list').appendChild(div);
+    }
+
+    function addEditorProblemRow(data = { title: '', statement: '', solution: '' }) {
+      const div = document.createElement('div');
+      div.className = 'editor-prob-row bg-white p-3 rounded-xl border border-slate-300 space-y-2';
+      div.innerHTML = `
+        <div class="flex gap-2">
+          <input type="text" class="prob-title flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" placeholder="Problem Title" value="${escapeAttr(data.title)}" />
+          <button type="button" onclick="this.closest('.editor-prob-row').remove()" class="text-rose-600 hover:bg-rose-50 px-2 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <textarea rows="2" class="prob-statement w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" placeholder="Problem statement & given data...">${escapeHtml(data.statement)}</textarea>
+        <textarea rows="3" class="prob-solution w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" placeholder="Step-by-step equation & substitution solution...">${escapeHtml(data.solution)}</textarea>
+      `;
+      document.getElementById('editor-problems-list').appendChild(div);
+    }
+
+    function addEditorMcqRow(data = { question: '', options: ['', '', '', ''], correctIndex: 0, explanation: '' }) {
+      const opts = data.options || ['', '', '', ''];
+      const div = document.createElement('div');
+      div.className = 'editor-mcq-row bg-white p-3 rounded-xl border border-slate-300 space-y-2';
+      div.innerHTML = `
+        <div class="flex gap-2">
+          <input type="text" class="mcq-question flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" placeholder="MCQ Question..." value="${escapeAttr(data.question)}" />
+          <button type="button" onclick="this.closest('.editor-mcq-row').remove()" class="text-rose-600 hover:bg-rose-50 px-2 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input type="text" class="mcq-opt-0 px-2.5 py-1 rounded-lg border border-slate-300 text-xs" placeholder="Option A" value="${escapeAttr(opts[0] || '')}" />
+          <input type="text" class="mcq-opt-1 px-2.5 py-1 rounded-lg border border-slate-300 text-xs" placeholder="Option B" value="${escapeAttr(opts[1] || '')}" />
+          <input type="text" class="mcq-opt-2 px-2.5 py-1 rounded-lg border border-slate-300 text-xs" placeholder="Option C" value="${escapeAttr(opts[2] || '')}" />
+          <input type="text" class="mcq-opt-3 px-2.5 py-1 rounded-lg border border-slate-300 text-xs" placeholder="Option D" value="${escapeAttr(opts[3] || '')}" />
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <select class="mcq-correct px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-emerald-50 text-emerald-900">
+            <option value="0" ${data.correctIndex === 0 ? 'selected' : ''}>Correct Answer: A</option>
+            <option value="1" ${data.correctIndex === 1 ? 'selected' : ''}>Correct Answer: B</option>
+            <option value="2" ${data.correctIndex === 2 ? 'selected' : ''}>Correct Answer: C</option>
+            <option value="3" ${data.correctIndex === 3 ? 'selected' : ''}>Correct Answer: D</option>
+          </select>
+          <input type="text" class="mcq-exp flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" placeholder="Justification why correct answer is right..." value="${escapeAttr(data.explanation)}" />
+        </div>
+      `;
+      document.getElementById('editor-mcqs-list').appendChild(div);
+    }
+
+    function saveLectureFromEditor() {
+      const title = document.getElementById('edit-title').value.trim();
+      if (!title) {
+        showToast('Please enter a Lecture English Title.', 'error');
+        return;
+      }
+
+      const existingId = document.getElementById('edit-lecture-id').value;
+      const badge = document.getElementById('edit-badge').value.trim() || `Module ${courseData.length + 1}`;
+      const arTitle = document.getElementById('edit-ar-title').value.trim();
+      const subtitle = document.getElementById('edit-subtitle').value.trim();
+
+      // Collect slides
+      const slides = Array.from(document.querySelectorAll('.editor-slide-row')).map(row => ({
+        slideNum: row.querySelector('.slide-num').value.trim(),
+        heading: row.querySelector('.slide-heading').value.trim(),
+        content: row.querySelector('.slide-content').value.trim()
+      })).filter(s => s.heading || s.content);
+
+      // Collect explanations
+      const explanations = Array.from(document.querySelectorAll('.editor-exp-row')).map(row => ({
+        topic: row.querySelector('.exp-topic').value.trim(),
+        body: row.querySelector('.exp-body').value.trim()
+      })).filter(e => e.topic || e.body);
+
+      // Collect formulas
+      const formulas = Array.from(document.querySelectorAll('.editor-formula-row')).map(row => {
+        const rawSym = row.querySelector('.form-symbols').value.trim();
+        const symbols = rawSym ? rawSym.split('\n').map(line => {
+          const parts = line.split('|').map(p => p.trim());
+          return { sym: parts[0] || '', desc: parts[1] || '', unit: parts[2] || '' };
+        }).filter(s => s.sym) : [];
+        return {
+          name: row.querySelector('.form-name').value.trim(),
+          latex: row.querySelector('.form-latex').value.trim(),
+          symbols
+        };
+      }).filter(f => f.name || f.latex);
+
+      // Collect problems
+      const problems = Array.from(document.querySelectorAll('.editor-prob-row')).map(row => ({
+        title: row.querySelector('.prob-title').value.trim(),
+        statement: row.querySelector('.prob-statement').value.trim(),
+        solution: row.querySelector('.prob-solution').value.trim()
+      })).filter(p => p.title || p.statement);
+
+      // Collect MCQs
+      const mcqs = Array.from(document.querySelectorAll('.editor-mcq-row')).map(row => ({
+        question: row.querySelector('.mcq-question').value.trim(),
+        options: [
+          row.querySelector('.mcq-opt-0').value.trim(),
+          row.querySelector('.mcq-opt-1').value.trim(),
+          row.querySelector('.mcq-opt-2').value.trim(),
+          row.querySelector('.mcq-opt-3').value.trim()
+        ],
+        correctIndex: parseInt(row.querySelector('.mcq-correct').value, 10) || 0,
+        explanation: row.querySelector('.mcq-exp').value.trim()
+      })).filter(m => m.question);
+
+      const payload = {
+        id: existingId || `lec-${Date.now()}`,
+        badge,
+        title,
+        arTitle,
+        subtitle,
+        slides,
+        explanations,
+        formulas,
+        problems,
+        mcqs
+      };
+
+      if (existingId) {
+        const idx = courseData.findIndex(item => item.id === existingId);
+        if (idx !== -1) courseData[idx] = payload;
+        showToast(`Updated "${title}" across all 4 sections!`, 'success');
+      } else {
+        courseData.push(payload);
+        currentLectureIndex = courseData.length - 1;
+        showToast(`Added "${title}" to all 4 sections!`, 'success');
+      }
+
+      saveCourseData();
+      closeModal('lecture-editor-modal');
+      renderLectureSelector();
+      renderCurrentView();
+    }
+
+    // Delete Lecture Across All 4 Sections
+    function confirmDeleteCurrentLecture() {
+      if (courseData.length <= 1) {
+        showToast('At least one lecture module must remain in the course.', 'error');
+        return;
+      }
+      const lec = courseData[currentLectureIndex];
+      openConfirmDialog(
+        `Delete ${lec.badge}?`,
+        `Are you sure you want to permanently delete "${lec.title}"? This will remove it from Lectures, Detailed Explanations, Formulas & Symbols, and Quizzes simultaneously.`,
+        () => {
+          courseData.splice(currentLectureIndex, 1);
+          if (currentLectureIndex >= courseData.length) {
+            currentLectureIndex = courseData.length - 1;
+          }
+          saveCourseData();
+          renderLectureSelector();
+          renderCurrentView();
+          showToast(`Deleted "${lec.title}" from all 4 sections.`, 'success');
+        }
+      );
+    }
+
+    function confirmResetAllData() {
+      openConfirmDialog(
+        'Restore Default Course Curriculum?',
+        'This will restore the original 10 modules of Technical Systems and Installations - MEC (451) and discard custom edits.',
+        () => {
+          courseData = JSON.parse(JSON.stringify(DEFAULT_COURSE_DATA));
+          currentLectureIndex = 0;
+          mcqUserAnswers = {};
+          saveCourseData();
+          renderLectureSelector();
+          renderCurrentView();
+          showToast('Default 10-module curriculum restored.', 'success');
+        }
+      );
+    }
+
+    function openConfirmDialog(title, message, onConfirm) {
+      document.getElementById('confirm-dialog-title').textContent = title;
+      document.getElementById('confirm-dialog-message').textContent = message;
+      const actionBtn = document.getElementById('confirm-dialog-action-btn');
+      actionBtn.onclick = () => {
+        closeModal('confirm-dialog-modal');
+        onConfirm();
+      };
+      document.getElementById('confirm-dialog-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // UTILITY HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    function formatRichText(text) {
+      const escaped = escapeHtml(text);
+      // Highlight bullet points and key labels cleanly
+      return escaped
+        .replace(/^(•\s+[^:\n]+:)/gm, '<strong class="text-slate-900 font-bold">$1</strong>')
+        .replace(/^(\s*\d+\.\s+[^:\n]+:)/gm, '<strong class="text-blue-900 font-bold">$1</strong>');
+    }
+
+    function renderMath() {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          console.warn('KaTeX render warning:', e);
+        }
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCourseData();
+      renderLectureSelector();
+      switchMainSection('lectures');
+    });
+
+    window.addEventListener('load', () => {
+      renderMath();
+    });
+  </script>
+</body>
+</html>
+```
